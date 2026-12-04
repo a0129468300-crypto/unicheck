@@ -27,6 +27,7 @@ h1{font-size:22px;margin:0 0 6px;font-weight:700}
 p.sub{margin:0 0 20px;color:var(--muted);font-size:15px}
 label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
 input{width:100%;min-height:48px;font:inherit;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:14px;padding:0 14px}
+select{width:100%;min-height:48px;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px}
 input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .hint{font-size:13px;color:var(--muted);margin-top:6px}
 button.main{width:100%;min-height:48px;margin-top:22px;font:inherit;font-weight:700;font-size:16px;color:#fff;background:#0B2A5B;border:0;border-radius:14px;cursor:pointer}
@@ -68,6 +69,23 @@ button.main[disabled]{opacity:.6}
     <div class="msg" id="chgMsg" role="alert"></div>
   </section>
 
+  <section class="card hidden" id="adminView">
+    <h1 data-t="admTitle"></h1>
+    <p class="sub" data-t="admSub"></p>
+    <label for="nRole" data-t="admRole"></label>
+    <select id="nRole"><option value="student" data-t="optStudent"></option><option value="doctor" data-t="optDoctor"></option></select>
+    <label for="nName" data-t="admName"></label>
+    <input id="nName" autocomplete="off">
+    <label for="nId" id="nIdLabel"></label>
+    <input id="nId" autocomplete="off" dir="ltr">
+    <label for="nPw" data-t="admPw"></label>
+    <input id="nPw" autocomplete="off" dir="ltr">
+    <div class="hint" data-t="admPwHint"></div>
+    <button class="main" id="createBtn" type="button" data-t="admBtn"></button>
+    <div class="msg" id="admMsg" role="alert"></div>
+    <button class="lang" id="outBtn2" type="button" style="margin-top:18px;width:100%" data-t="logout"></button>
+  </section>
+
   <section class="card hidden" id="doneView">
     <h1 data-t="doneTitle"></h1>
     <p class="sub" id="doneRole"></p>
@@ -95,7 +113,10 @@ const T = {
     noStudent:"دخول الطلاب بالرقم الجامعي لم يُفعَّل بعد. استخدم البريد الإلكتروني حالياً.",
     short:"كلمة المرور يجب أن تكون 8 أحرف على الأقل.",mismatch:"كلمتا المرور غير متطابقتين.",chgFail:"تعذّر تغيير كلمة المرور. حاول مرة أخرى.",chgOk:"تم تغيير كلمة المرور.",
     profileFail:"تعذّر قراءة بيانات الحساب. حاول مرة أخرى.",
-    role:{admin:"الدور: إدارة",doctor:"الدور: دكتور",student:"الدور: طالب"},lang:"English"},
+    role:{admin:"الدور: إدارة",doctor:"الدور: دكتور",student:"الدور: طالب"},lang:"English",
+    admTitle:"إنشاء حساب جديد",admSub:"أنشئ حساب دكتور أو طالب بكلمة مرور مؤقتة.",admRole:"نوع الحساب",optStudent:"طالب",optDoctor:"دكتور",admName:"الاسم الكامل",
+    idStudent:"الرقم الجامعي",idDoctor:"البريد الإلكتروني",admPw:"كلمة المرور المؤقتة",admPwHint:"8 أحرف على الأقل. سيُطلب منه تغييرها عند أول دخول.",admBtn:"إنشاء الحساب",
+    admFill:"أكمل كل الحقول.",admShort:"كلمة المرور المؤقتة 8 أحرف على الأقل.",admOk:"تم إنشاء الحساب.",admFail:"تعذّر إنشاء الحساب."},
   en:{loginTitle:"Sign in",loginSub:"Sign in to see your lectures and attendance.",idLabel:"Student ID or email",idHint:"Students use their university ID. Doctors use their email.",pwLabel:"Password",loginBtn:"Sign in",
     chgTitle:"Change your password",chgSub:"Your password is temporary. Choose a new one to continue.",newPw:"New password",newPw2:"Repeat the password",chgBtn:"Save password",
     doneTitle:"You're signed in",logout:"Sign out",
@@ -103,7 +124,10 @@ const T = {
     noStudent:"Student ID sign-in isn't enabled yet. Use your email for now.",
     short:"Password must be at least 8 characters.",mismatch:"The passwords don't match.",chgFail:"Couldn't change the password. Try again.",chgOk:"Password changed.",
     profileFail:"Couldn't read the account details. Try again.",
-    role:{admin:"Role: admin",doctor:"Role: doctor",student:"Role: student"},lang:"العربية"}
+    role:{admin:"Role: admin",doctor:"Role: doctor",student:"Role: student"},lang:"العربية",
+    admTitle:"Create a new account",admSub:"Create a doctor or student account with a temporary password.",admRole:"Account type",optStudent:"Student",optDoctor:"Doctor",admName:"Full name",
+    idStudent:"Student ID",idDoctor:"Email",admPw:"Temporary password",admPwHint:"At least 8 characters. They'll be asked to change it on first sign-in.",admBtn:"Create account",
+    admFill:"Fill in all fields.",admShort:"Temporary password must be at least 8 characters.",admOk:"Account created.",admFail:"Couldn't create the account."}
 };
 let lang = localStorage.getItem("lang") || "ar";
 try{}catch(e){}
@@ -114,11 +138,12 @@ function applyLang(){
   document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = T[lang][el.dataset.t]);
   $("langBtn").textContent = T[lang].lang;
+  updateIdLabel();
   if(currentRole) $("doneRole").textContent = T[lang].role[currentRole] || "";
 }
 $("langBtn").onclick = () => { lang = lang==="ar" ? "en" : "ar"; try{localStorage.setItem("lang",lang)}catch(e){} applyLang(); };
 
-function show(view){ ["loginView","changeView","doneView"].forEach(v => $(v).classList.toggle("hidden", v!==view)); }
+function show(view){ ["loginView","changeView","doneView","adminView"].forEach(v => $(v).classList.toggle("hidden", v!==view)); }
 function say(id, key, kind){ const el=$(id); el.className="msg "+(kind||""); el.textContent = key ? T[lang][key] : ""; }
 
 // ---- Flow ----
@@ -137,7 +162,7 @@ async function afterLogin(){
   currentRole = data.role;
   if(data.must_change_password){ show("changeView"); return; }
   $("doneRole").textContent = T[lang].role[currentRole] || "";
-  show("doneView");
+  show(currentRole === "admin" ? "adminView" : "doneView");
 }
 
 $("loginBtn").onclick = async () => {
@@ -178,6 +203,36 @@ $("chgBtn").onclick = async () => {
 };
 
 $("outBtn").onclick = async () => { await sb.auth.signOut(); currentRole=null; show("loginView"); };
+
+function updateIdLabel(){
+  const isDoc = $("nRole").value === "doctor";
+  $("nIdLabel").textContent = T[lang][isDoc ? "idDoctor" : "idStudent"];
+  $("nId").inputMode = isDoc ? "email" : "numeric";
+}
+$("nRole").onchange = updateIdLabel;
+
+$("createBtn").onclick = async () => {
+  const role=$("nRole").value, name=$("nName").value.trim(), id=$("nId").value.trim(), pw=$("nPw").value;
+  say("admMsg","");
+  if(!name || !id || !pw){ say("admMsg","admFill","err"); return; }
+  if(pw.length < 8){ say("admMsg","admShort","err"); return; }
+  const body = { role, full_name:name, temp_password:pw };
+  if(role === "doctor") body.email = id; else body.student_number = id;
+  $("createBtn").disabled = true;
+  try{
+    const { data:{ session } } = await sb.auth.getSession();
+    const r = await fetch(SUPABASE_URL + "/functions/v1/create-user", {
+      method:"POST",
+      headers:{ "Content-Type":"application/json", "Authorization":"Bearer "+session.access_token, "apikey":SUPABASE_KEY },
+      body: JSON.stringify(body)
+    });
+    const txt = await r.text();
+    if(!r.ok){ say("admMsg","admFail","err"); $("admMsg").textContent += " [" + r.status + ": " + txt.slice(0,300) + "]"; }
+    else { say("admMsg","admOk","ok"); $("nName").value = $("nId").value = $("nPw").value = ""; }
+  }catch(e){ say("admMsg","admFail","err"); $("admMsg").textContent += " [" + e.message + "]"; }
+  $("createBtn").disabled = false;
+};
+$("outBtn2").onclick = async () => { await sb.auth.signOut(); currentRole=null; show("loginView"); };
 
 applyLang();
 afterLogin();
