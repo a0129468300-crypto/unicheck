@@ -40,6 +40,7 @@ h2{font-size:17px;margin:28px 0 0;padding-top:20px;border-top:1px solid var(--li
 .mgroup{border:1px solid var(--line);border-radius:14px;padding:4px 12px;margin-top:12px}
 .mrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 0}
 .mrow.sub{padding-inline-start:18px;border-top:1px dashed var(--line)}
+.mrow label{width:100%;margin:10px 0 0}
 .mname{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}
 .mrow.sub .mname{font-weight:400}
 .mbar{display:flex;gap:8px}
@@ -195,6 +196,29 @@ h2{font-size:17px;margin:28px 0 0;padding-top:20px;border-top:1px solid var(--li
     <button class="lang" id="opsBack" type="button" style="margin-top:22px;width:100%" data-t="back"></button>
   </section>
 
+  <section class="card hidden" id="docView">
+    <h1 data-t="docTitle"></h1>
+    <div class="msg" id="docMsg" role="alert"></div>
+    <div id="docStart">
+      <label for="dCourse" data-t="schCourse"></label>
+      <select id="dCourse"></select>
+      <label for="dRoom" data-t="schRoom"></label>
+      <select id="dRoom"></select>
+      <label for="dLate" data-t="lateMin"></label>
+      <input id="dLate" type="number" min="0" max="180" value="10" inputmode="numeric" dir="ltr">
+      <div class="hint" data-t="lateHint"></div>
+      <button class="main" id="startLecBtn" type="button" data-t="startLec"></button>
+    </div>
+    <div id="docLive" class="hidden">
+      <p class="sub" id="liveCourse"></p>
+      <div id="qrBox" dir="ltr" style="background:#fff;color:#000;padding:14px;border-radius:14px;margin:8px auto;max-width:320px;word-break:break-all;font-size:12px"></div>
+      <div class="hint" data-t="liveInfo"></div>
+      <p class="sub" id="liveCount" style="margin-top:12px;font-weight:700"></p>
+      <button class="main" id="endLecBtn" type="button" data-t="endLec"></button>
+    </div>
+    <button class="lang" id="docOut" type="button" style="margin-top:18px;width:100%" data-t="logout"></button>
+  </section>
+
   <section class="card hidden" id="doneView">
     <h1 data-t="doneTitle"></h1>
     <p class="sub" id="doneRole"></p>
@@ -203,6 +227,7 @@ h2{font-size:17px;margin:28px 0 0;padding-top:20px;border-top:1px solid var(--li
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 // ---- Settings ----
 const SUPABASE_URL = "https://qtcjnzddzvvftwzagghx.supabase.co";
@@ -225,7 +250,7 @@ const T = {
     role:{admin:"الدور: إدارة",doctor:"الدور: دكتور",student:"الدور: طالب"},lang:"English",
     admTitle:"إنشاء حساب جديد",admSub:"أنشئ حساب دكتور أو طالب بكلمة مرور مؤقتة.",admRole:"نوع الحساب",optStudent:"طالب",optDoctor:"دكتور",admName:"الاسم الكامل",
     idStudent:"الرقم الجامعي",idDoctor:"البريد الإلكتروني",admCollege:"الكلية",admDept:"القسم",admLevel:"المستوى",admNone:"— بدون —",admPwHint:"تُولَّد كلمة مرور مؤقتة تلقائياً وتظهر بعد الإنشاء. سيُطلب منه تغييرها عند أول دخول.",admNoData:"لا توجد كليات أو أقسام. أضفها من قاعدة البيانات أولاً.",admBtn:"إنشاء الحساب",
-    manageTitle:"تعديل أو حذف",opsBtn:"الفصول والقاعات والمواد",opsTitle:"الفصول والقاعات والمواد",semTitle:"الفصل الدراسي",semYear:"السنة الدراسية",semTerm:"رقم الفصل",roomTitle:"القاعات",roomName:"اسم القاعة",courseTitle:"المواد",cSemL:"الفصل الدراسي",cDocL:"الدكتور",cCodeL:"رمز المادة",cCreditL:"الساعات المعتمدة (اختياري)",termWord:"الفصل ",curBadge:"✓ الحالي",setCur:"اجعله الحالي",courseFill:"أكمل: القسم والمستوى والفصل والدكتور والرمز والاسم.",semFill:"اكتب السنة الدراسية.",schTitle:"جدول المحاضرات",schCourse:"المادة",schDay:"اليوم",schStart:"وقت البداية",schEnd:"وقت النهاية",schRoom:"القاعة",schFill:"اختر المادة وحدد وقتي البداية والنهاية.",schBad:"وقت النهاية يجب أن يكون بعد وقت البداية.",days:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],roomFill:"اختر الكلية واكتب اسم القاعة.",edit:"تعديل",cancel:"إلغاء",save:"حفظ التعديل",del:"حذف",delConfirm:"اضغط مرة أخرى للتأكيد",delHint:"الحذف يخفي العنصر من القوائم ولا يمسح الحسابات والسجلات المرتبطة به.",saveOk:"تم الحفظ.",delOk:"تم الحذف.",noRows:"لم يتغيّر شيء. قد لا تملك الصلاحية.",catBtn:"الكليات والأقسام والمستويات",catTitle:"الكليات والأقسام والمستويات",addCollege:"إضافة كلية",addDept:"إضافة قسم",addLevel:"إضافة مستوى",nameAr:"الاسم بالعربية",nameEn:"الاسم بالإنجليزية (اختياري)",add:"إضافة",back:"رجوع",lvlNext:"المستوى التالي: ",lvlAddBtn:"إضافة المستوى ",catFill:"اكتب الاسم بالعربية.",catPick:"اختر الكلية والقسم.",catOk:"تمت الإضافة.",catFail:"تعذّرت الإضافة.",admFill:"أكمل كل الحقول.",admOk:"تم إنشاء الحساب. انسخ كلمة المرور المؤقتة من الأسفل وسلّمها له.",admFail:"تعذّر إنشاء الحساب."},
+    manageTitle:"تعديل أو حذف",opsBtn:"الفصول والقاعات والمواد",opsTitle:"الفصول والقاعات والمواد",semTitle:"الفصل الدراسي",semYear:"السنة الدراسية",semTerm:"رقم الفصل",roomTitle:"القاعات",roomName:"اسم القاعة",courseTitle:"المواد",cSemL:"الفصل الدراسي",cDocL:"الدكتور",cCodeL:"رمز المادة",cCreditL:"الساعات المعتمدة (اختياري)",termWord:"الفصل ",curBadge:"✓ الحالي",setCur:"اجعله الحالي",courseFill:"أكمل: القسم والمستوى والفصل والدكتور والرمز والاسم.",semFill:"اكتب السنة الدراسية.",schTitle:"جدول المحاضرات",schCourse:"المادة",schDay:"اليوم",schStart:"وقت البداية",schEnd:"وقت النهاية",schRoom:"القاعة",schFill:"اختر المادة وحدد وقتي البداية والنهاية.",docTitle:"محاضراتي",lateMin:"يُعدّ الطالب متأخراً بعد (دقيقة)",lateHint:"من يمسح الرمز بعد هذه المدة من بدء المحاضرة يُسجَّل متأخراً.",startLec:"ابدأ المحاضرة",endLec:"إنهاء المحاضرة",endConfirm:"اضغط مرة أخرى لإنهاء المحاضرة",liveInfo:"الرمز يتجدد تلقائياً. اعرض الشاشة على الطلاب ليمسحوه.",presentLbl:"الحاضرون: ",noCourses:"لا توجد مواد مسندة إليك.",lecEnded:"تم إنهاء المحاضرة وتسجيل الغياب لمن لم يحضر.",startFail:"تعذّر بدء المحاضرة.",qrFail:"تعذّر إنشاء الرمز.",qrLib:"تعذّر تحميل مكتبة الرمز. تحقق من الاتصال ثم أعد فتح التطبيق.",schBad:"وقت النهاية يجب أن يكون بعد وقت البداية.",inUse:"لا يمكن الحذف لأنه مستخدم في سجلات أخرى (مثل مواد في هذا الفصل).",days:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],roomFill:"اختر الكلية واكتب اسم القاعة.",edit:"تعديل",cancel:"إلغاء",save:"حفظ التعديل",del:"حذف",delConfirm:"اضغط مرة أخرى للتأكيد",delHint:"الحذف يخفي العنصر من القوائم ولا يمسح الحسابات والسجلات المرتبطة به.",saveOk:"تم الحفظ.",delOk:"تم الحذف.",noRows:"لم يتغيّر شيء. قد لا تملك الصلاحية.",catBtn:"الكليات والأقسام والمستويات",catTitle:"الكليات والأقسام والمستويات",addCollege:"إضافة كلية",addDept:"إضافة قسم",addLevel:"إضافة مستوى",nameAr:"الاسم بالعربية",nameEn:"الاسم بالإنجليزية (اختياري)",add:"إضافة",back:"رجوع",lvlNext:"المستوى التالي: ",lvlAddBtn:"إضافة المستوى ",catFill:"اكتب الاسم بالعربية.",catPick:"اختر الكلية والقسم.",catOk:"تمت الإضافة.",catFail:"تعذّرت الإضافة.",admFill:"أكمل كل الحقول.",admOk:"تم إنشاء الحساب. انسخ كلمة المرور المؤقتة من الأسفل وسلّمها له.",admFail:"تعذّر إنشاء الحساب."},
   en:{loginTitle:"Sign in",loginSub:"Sign in to see your lectures and attendance.",idLabel:"Student ID or email",idHint:"Students use their university ID. Doctors use their email.",pwLabel:"Password",loginBtn:"Sign in",
     chgTitle:"Change your password",chgSub:"Your password is temporary. Choose a new one to continue.",newPw:"New password",newPw2:"Repeat the password",chgBtn:"Save password",
     doneTitle:"You're signed in",logout:"Sign out",
@@ -236,7 +261,7 @@ const T = {
     role:{admin:"Role: admin",doctor:"Role: doctor",student:"Role: student"},lang:"العربية",
     admTitle:"Create a new account",admSub:"Create a doctor or student account with a temporary password.",admRole:"Account type",optStudent:"Student",optDoctor:"Doctor",admName:"Full name",
     idStudent:"Student ID",idDoctor:"Email",admCollege:"College",admDept:"Department",admLevel:"Level",admNone:"— None —",admPwHint:"A temporary password is generated automatically and shown after creation. They'll be asked to change it on first sign-in.",admNoData:"No colleges or departments yet. Add them in the database first.",admBtn:"Create account",
-    manageTitle:"Edit or delete",opsBtn:"Semesters, rooms & courses",opsTitle:"Semesters, rooms & courses",semTitle:"Semester",semYear:"Academic year",semTerm:"Term number",roomTitle:"Classrooms",roomName:"Room name",courseTitle:"Courses",cSemL:"Semester",cDocL:"Doctor",cCodeL:"Course code",cCreditL:"Credit hours (optional)",termWord:"Term ",curBadge:"✓ Current",setCur:"Make current",courseFill:"Fill in: department, level, semester, doctor, code and name.",semFill:"Enter the academic year.",schTitle:"Lecture schedule",schCourse:"Course",schDay:"Day",schStart:"Start time",schEnd:"End time",schRoom:"Classroom",schFill:"Choose a course and set the start and end times.",schBad:"End time must be after the start time.",days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],roomFill:"Choose a college and enter the room name.",edit:"Edit",cancel:"Cancel",save:"Save changes",del:"Delete",delConfirm:"Tap again to confirm",delHint:"Deleting hides the item from the lists. Accounts and records linked to it are kept.",saveOk:"Saved.",delOk:"Deleted.",noRows:"Nothing changed. You may not have permission.",catBtn:"Colleges, departments & levels",catTitle:"Colleges, departments & levels",addCollege:"Add a college",addDept:"Add a department",addLevel:"Add a level",nameAr:"Name in Arabic",nameEn:"Name in English (optional)",add:"Add",back:"Back",lvlNext:"Next level: ",lvlAddBtn:"Add level ",catFill:"Enter the Arabic name.",catPick:"Choose the college and department.",catOk:"Added.",catFail:"Couldn't add it.",admFill:"Fill in all fields.",admOk:"Account created. Copy the temporary password below and give it to them.",admFail:"Couldn't create the account."}
+    manageTitle:"Edit or delete",opsBtn:"Semesters, rooms & courses",opsTitle:"Semesters, rooms & courses",semTitle:"Semester",semYear:"Academic year",semTerm:"Term number",roomTitle:"Classrooms",roomName:"Room name",courseTitle:"Courses",cSemL:"Semester",cDocL:"Doctor",cCodeL:"Course code",cCreditL:"Credit hours (optional)",termWord:"Term ",curBadge:"✓ Current",setCur:"Make current",courseFill:"Fill in: department, level, semester, doctor, code and name.",semFill:"Enter the academic year.",schTitle:"Lecture schedule",schCourse:"Course",schDay:"Day",schStart:"Start time",schEnd:"End time",schRoom:"Classroom",schFill:"Choose a course and set the start and end times.",docTitle:"My lectures",lateMin:"A student counts as late after (minutes)",lateHint:"Anyone who scans after this time from the start is recorded as late.",startLec:"Start lecture",endLec:"End lecture",endConfirm:"Tap again to end the lecture",liveInfo:"The code refreshes automatically. Show this screen to the students to scan.",presentLbl:"Present: ",noCourses:"No courses are assigned to you.",lecEnded:"The lecture ended and absences were recorded.",startFail:"Couldn't start the lecture.",qrFail:"Couldn't create the code.",qrLib:"Couldn't load the QR library. Check the connection and reopen the app.",schBad:"End time must be after the start time.",inUse:"Can't delete: it is used by other records (for example courses in this semester).",days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],roomFill:"Choose a college and enter the room name.",edit:"Edit",cancel:"Cancel",save:"Save changes",del:"Delete",delConfirm:"Tap again to confirm",delHint:"Deleting hides the item from the lists. Accounts and records linked to it are kept.",saveOk:"Saved.",delOk:"Deleted.",noRows:"Nothing changed. You may not have permission.",catBtn:"Colleges, departments & levels",catTitle:"Colleges, departments & levels",addCollege:"Add a college",addDept:"Add a department",addLevel:"Add a level",nameAr:"Name in Arabic",nameEn:"Name in English (optional)",add:"Add",back:"Back",lvlNext:"Next level: ",lvlAddBtn:"Add level ",catFill:"Enter the Arabic name.",catPick:"Choose the college and department.",catOk:"Added.",catFail:"Couldn't add it.",admFill:"Fill in all fields.",admOk:"Account created. Copy the temporary password below and give it to them.",admFail:"Couldn't create the account."}
 };
 let lang = "ar";
 try{ lang = localStorage.getItem("lang") || "ar"; }catch(e){}
@@ -251,15 +276,16 @@ function applyLang(){
   refreshCat();
   refreshManage();
   renderOps();
+  renderDoctor();
   if(currentRole) $("doneRole").textContent = T[lang].role[currentRole] || "";
 }
 $("langBtn").onclick = () => { lang = lang==="ar" ? "en" : "ar"; try{localStorage.setItem("lang",lang)}catch(e){} applyLang(); };
 
-function show(view){ ["loginView","changeView","doneView","adminView","catView","opsView"].forEach(v => $(v).classList.toggle("hidden", v!==view)); }
+function show(view){ ["loginView","changeView","doneView","adminView","catView","opsView","docView"].forEach(v => $(v).classList.toggle("hidden", v!==view)); }
 function say(id, key, kind){ const el=$(id); el.className="msg "+(kind||""); el.textContent = key ? T[lang][key] : ""; }
 
 // ---- Flow ----
-let currentRole = null;
+let currentRole = null, currentUid = null;
 
 async function afterLogin(){
   const { data:{ user } } = await sb.auth.getUser();
@@ -271,11 +297,12 @@ async function afterLogin(){
     return;
   }
   if(data.is_active === false){ await sb.auth.signOut(); show("loginView"); say("loginMsg","inactive","err"); return; }
-  currentRole = data.role;
+  currentRole = data.role; currentUid = user.id;
   if(data.must_change_password){ show("changeView"); return; }
   $("doneRole").textContent = T[lang].role[currentRole] || "";
-  show(currentRole === "admin" ? "adminView" : "doneView");
+  show(currentRole === "admin" ? "adminView" : currentRole === "doctor" ? "docView" : "doneView");
   if(currentRole === "admin") loadLists();
+  if(currentRole === "doctor") loadDoctor();
 }
 
 $("loginBtn").onclick = async () => {
@@ -522,31 +549,35 @@ function renderOps(){
   fill($("cSem"), OPS.sem, semLabel, false);
   fill($("cDoc"), OPS.docs, d => d.full_name || ("#"+d.id), false);
   const sl = $("semList"); sl.textContent = "";
+  const semFields = [{ k:"academic_year", label:T[lang].semYear, req:1, dir:"ltr" }, { k:"term", label:T[lang].semTerm, req:1, num:1, opts:[1,2,3].map(n => ({ id:n, label:String(n) })) }];
   OPS.sem.forEach(x => {
-    const row = mk("div","mrow"); row.append(mk("span","mname",semLabel(x)));
-    if(x.is_current) row.append(mk("span","hint",T[lang].curBadge));
-    else { const b = mk("button","lang",T[lang].setCur); b.type = "button"; b.onclick = () => setCurrent(x.id, b); row.append(b); }
-    sl.append(row);
+    let extra;
+    if(x.is_current) extra = mk("span","hint",T[lang].curBadge);
+    else { extra = mk("button","lang",T[lang].setCur); extra.type = "button"; extra.onclick = () => setCurrent(x.id, extra); }
+    sl.append(listRow("academic_semesters", x, semLabel(x), semFields, false, extra, true));
   });
   const rl = $("roomList"); rl.textContent = "";
   OPS.rooms.forEach(x => { const c = LISTS.colleges.find(k => k.id===x.college_id); rl.append(itemRow("classrooms", x, false, "name", null, (c ? nm(c)+" — " : "")+x.name)); });
   const cl = $("courseList"); cl.textContent = "";
-  OPS.courses.forEach(x => cl.append(itemRow("courses", x, false, "name_ar", "name_en", x.code+" — "+nm(x))));
+  const courseFields = [
+    { k:"code", label:T[lang].cCodeL, req:1, dir:"ltr" }, { k:"name_ar", label:T[lang].nameAr, req:1 }, { k:"name_en", label:T[lang].nameEn },
+    { k:"credit_hours", label:T[lang].cCreditL, type:"number", num:1 },
+    { k:"doctor_id", label:T[lang].cDocL, req:1, opts:OPS.docs.map(d => ({ id:d.id, label:d.full_name || ("#"+d.id) })) },
+    { k:"semester_id", label:T[lang].cSemL, req:1, num:1, opts:OPS.sem.map(x => ({ id:x.id, label:semLabel(x) })) }];
+  OPS.courses.forEach(x => cl.append(listRow("courses", x, x.code+" — "+nm(x), courseFields, false)));
   fill($("scCourse"), OPS.courses, x => x.code+" — "+nm(x), false);
   fill($("scDay"), T[lang].days.map((n,i) => ({ id:i, n })), o => o.n, false);
   fill($("scRoom"), OPS.rooms, x => x.name, true);
   const sc = $("schList"); sc.textContent = "";
+  const schFields = [
+    { k:"course_id", label:T[lang].schCourse, req:1, num:1, opts:OPS.courses.map(x => ({ id:x.id, label:x.code+" — "+nm(x) })) },
+    { k:"day_of_week", label:T[lang].schDay, req:1, num:1, opts:T[lang].days.map((n,i) => ({ id:i, label:n })) },
+    { k:"start_time", label:T[lang].schStart, type:"time", req:1, dir:"ltr" }, { k:"end_time", label:T[lang].schEnd, type:"time", req:1, dir:"ltr" },
+    { k:"classroom_id", label:T[lang].schRoom, num:1, opts:[{ id:"", label:T[lang].admNone }].concat(OPS.rooms.map(r => ({ id:r.id, label:r.name }))) }];
   OPS.sch.forEach(x => {
     const c = OPS.courses.find(k => k.id===x.course_id), r = OPS.rooms.find(k => k.id===x.classroom_id);
-    const key = "sch:"+x.id, isA = armed===key;
-    const row = mk("div","mrow");
-    row.append(mk("span","mname",(c ? c.code : "#"+x.course_id)+" — "+T[lang].days[x.day_of_week]+" "+String(x.start_time).slice(0,5)+"–"+String(x.end_time).slice(0,5)+(r ? " — "+r.name : "")));
-    const del = iconBtn(T[lang].del, isA ? T[lang].delConfirm : "🗑", () => {
-      if(armed !== key){ disarm(); armed = key; armTimer = setTimeout(() => { disarm(); renderManage(); }, 5000); renderManage(); return; }
-      disarm(); catDelete(del, "course_schedules", x.id);
-    });
-    if(isA) del.className = "ico armed";
-    row.append(del); sc.append(row);
+    const lb = (c ? c.code : "#"+x.course_id)+" — "+T[lang].days[x.day_of_week]+" "+String(x.start_time).slice(0,5)+"–"+String(x.end_time).slice(0,5)+(r ? " — "+r.name : "");
+    sc.append(listRow("course_schedules", x, lb, schFields, true));
   });
 }
 async function setCurrent(id, btn){
@@ -582,11 +613,57 @@ $("addCourseBtn").onclick = () => {
   catInsert($("addCourseBtn"), "courses", { department_id:Number(dept), level_id:Number(lvl), semester_id:Number(sem), doctor_id:doc, code, name_ar:ar, name_en:en||ar, credit_hours:cr===""?null:Number(cr) }, () => { $("cCode").value = $("cNameAr").value = $("cNameEn").value = $("cCredit").value = ""; });
 };
 
+function listRow(table, o, label, fields, hard, extra, noDel){
+  const key = table+":"+o.id, wrap = mk("div","mrow");
+  if(editing === key){
+    const ins = {};
+    fields.forEach(f => {
+      wrap.append(mk("label",null,f.label));
+      let el;
+      if(f.opts){ el = mk("select"); f.opts.forEach(x => el.add(new Option(x.label, x.id))); }
+      else { el = mk("input"); el.type = f.type||"text"; if(f.dir) el.dir = f.dir; }
+      el.value = o[f.k]==null ? "" : (f.type==="time" ? String(o[f.k]).slice(0,5) : o[f.k]);
+      ins[f.k] = el; wrap.append(el);
+    });
+    const bar = mk("div","mbar edit");
+    const sv = mk("button","main",T[lang].save); sv.type = "button";
+    sv.onclick = () => {
+      const patch = {};
+      for(const f of fields){
+        const v = ins[f.k].value.trim();
+        if(f.req && v===""){ say(MSG,"catFill","err"); return; }
+        patch[f.k] = v==="" ? null : (f.num ? Number(v) : v);
+      }
+      if(patch.start_time && patch.end_time && patch.end_time <= patch.start_time){ say(MSG,"schBad","err"); return; }
+      if(table==="courses" && patch.name_en==null) patch.name_en = patch.name_ar;
+      catUpdate(sv, table, o.id, patch, "saveOk");
+    };
+    const cn = mk("button","lang",T[lang].cancel); cn.type = "button";
+    cn.onclick = () => { editing = null; renderManage(); };
+    bar.append(sv, cn); wrap.append(bar);
+    return wrap;
+  }
+  wrap.append(mk("span","mname",label));
+  const bar = mk("span","mbar");
+  if(extra) bar.append(extra);
+  bar.append(iconBtn(T[lang].edit, "✎", () => { disarm(); editing = key; renderManage(); }));
+  const isA = armed === key;
+  const del = iconBtn(isA ? T[lang].delConfirm : T[lang].del, isA ? T[lang].delConfirm : "🗑", () => {
+    if(armed !== key){ disarm(); armed = key; armTimer = setTimeout(() => { disarm(); renderManage(); }, 5000); renderManage(); return; }
+    disarm();
+    if(hard) catDelete(del, table, o.id); else catUpdate(del, table, o.id, { is_active:false }, "delOk");
+  });
+  if(isA) del.className = "ico armed";
+  if(!noDel) bar.append(del);
+  wrap.append(bar);
+  return wrap;
+}
 async function catDelete(btn, table, id){
   say(MSG,""); btn.disabled = true;
   try{
     const { data, error } = await sb.from(table).delete().eq("id", id).select();
-    if(error){ say(MSG,"catFail","err"); $(MSG).textContent += " ["+(error.code||"")+": "+error.message+"]"; }
+    if(error && error.code==="23503"){ say(MSG,"inUse","err"); }
+    else if(error){ say(MSG,"catFail","err"); $(MSG).textContent += " ["+(error.code||"")+": "+error.message+"]"; }
     else if(!data || !data.length){ say(MSG,"noRows","err"); }
     else { disarm(); await loadOps(); say(MSG,"delOk","ok"); }
   }catch(e){ say(MSG,"catFail","err"); $(MSG).textContent += " ["+e.message+"]"; }
@@ -598,6 +675,83 @@ $("addSchBtn").onclick = () => {
   if(en <= st){ say(MSG,"schBad","err"); return; }
   catInsert($("addSchBtn"), "course_schedules", { course_id:Number(c), day_of_week:Number($("scDay").value), start_time:st, end_time:en, classroom_id:rm?Number(rm):null }, () => { $("scStart").value = $("scEnd").value = ""; });
 };
+// ---- Doctor: start lecture + QR ----
+let DOC = { courses:[], rooms:[] }, LEC = null, qrTimer = null, cntTimer = null, endArmed = false, endTimer = null;
+const dmsg = (key, kind, extra) => { say("docMsg", key, kind); if(extra) $("docMsg").textContent += " ["+extra+"]"; };
+function renderDoctor(){
+  fill($("dCourse"), DOC.courses, x => x.code+" — "+nm(x), false);
+  fill($("dRoom"), DOC.rooms, x => x.name, true);
+}
+async function loadDoctor(){
+  dmsg("");
+  const [c, r] = await Promise.all([
+    sb.from("courses").select("id,code,name_ar,name_en").eq("is_active",true).eq("doctor_id",currentUid).order("code"),
+    sb.from("classrooms").select("id,name").eq("is_active",true).order("name")
+  ]);
+  DOC = { courses:c.data||[], rooms:r.data||[] };
+  renderDoctor();
+  if(c.error){ dmsg("profileFail","err",c.error.message); return; }
+  if(!DOC.courses.length){ dmsg("noCourses","err"); return; }
+  const o = await sb.from("lectures").select("id,course_id").eq("started_by",currentUid).is("closed_at",null).order("started_at",{ascending:false}).limit(1);
+  if(o.data && o.data.length) enterLive(o.data[0].id, o.data[0].course_id);
+}
+function qrSvg(text){
+  const q = qrcode(0,"M"); q.addData(text); q.make();
+  const n = q.getModuleCount(); let d = "";
+  for(let r=0;r<n;r++) for(let c=0;c<n;c++) if(q.isDark(r,c)) d += "M"+c+" "+r+"h1v1h-1z";
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges" style="width:100%;height:auto;display:block"><path d="'+d+'" fill="#000"/></svg>';
+}
+function enterLive(id, courseId){
+  LEC = id;
+  const c = DOC.courses.find(x => x.id===courseId);
+  $("liveCourse").textContent = c ? c.code+" — "+nm(c) : "";
+  $("docStart").classList.add("hidden"); $("docLive").classList.remove("hidden");
+  refreshQr(); pollCount(); clearInterval(cntTimer); cntTimer = setInterval(pollCount, 10000);
+}
+function leaveLive(){
+  LEC = null; clearTimeout(qrTimer); clearInterval(cntTimer); clearTimeout(endTimer); endArmed = false;
+  $("endLecBtn").textContent = T[lang].endLec; $("qrBox").textContent = ""; $("liveCount").textContent = "";
+  $("docLive").classList.add("hidden"); $("docStart").classList.remove("hidden");
+}
+async function refreshQr(){
+  clearTimeout(qrTimer);
+  if(!LEC) return;
+  const { data, error } = await sb.rpc("create_lecture_qr", { p_lecture_id:LEC, p_minutes:2 });
+  if(!LEC) return;
+  if(error && /LECTURE_CLOSED/.test(error.message)){ leaveLive(); return; }
+  if(error || !data || !data[0]){ dmsg("qrFail","err", error ? error.message : ""); qrTimer = setTimeout(refreshQr, 10000); return; }
+  const row = data[0]; dmsg("");
+  if(typeof qrcode === "undefined"){ dmsg("qrLib","err"); $("qrBox").textContent = ""; }
+  else $("qrBox").innerHTML = qrSvg(row.token);
+  const left = new Date(row.expires_at) - new Date(row.server_now);
+  qrTimer = setTimeout(refreshQr, Math.max(5000, left - 5000));
+}
+async function pollCount(){
+  if(!LEC) return;
+  const { count, error } = await sb.from("attendance").select("id",{ count:"exact", head:true }).eq("lecture_id",LEC).neq("status","absent");
+  $("liveCount").textContent = error ? "" : T[lang].presentLbl + count;
+}
+$("startLecBtn").onclick = async () => {
+  const cid = $("dCourse").value, room = $("dRoom").value;
+  if(!cid){ dmsg("noCourses","err"); return; }
+  let late = Number($("dLate").value); if(isNaN(late)) late = 10; late = Math.round(Math.min(180, Math.max(0, late)));
+  dmsg(""); $("startLecBtn").disabled = true;
+  const { data, error } = await sb.rpc("start_lecture", { p_course_id:Number(cid), p_classroom_id:room ? Number(room) : null, p_late_after_minutes:late });
+  $("startLecBtn").disabled = false;
+  if(error){ dmsg("startFail","err",error.message); return; }
+  enterLive(data, Number(cid));
+};
+$("endLecBtn").onclick = async () => {
+  const b = $("endLecBtn");
+  if(!endArmed){ endArmed = true; b.textContent = T[lang].endConfirm; endTimer = setTimeout(() => { endArmed = false; b.textContent = T[lang].endLec; }, 5000); return; }
+  clearTimeout(endTimer); endArmed = false; b.textContent = T[lang].endLec; b.disabled = true;
+  const { error } = await sb.rpc("close_lecture", { p_lecture_id:LEC });
+  b.disabled = false;
+  if(error){ dmsg("catFail","err",error.message); return; }
+  leaveLive(); dmsg("lecEnded","ok");
+};
+$("docOut").onclick = async () => { leaveLive(); await sb.auth.signOut(); currentRole = null; currentUid = null; show("loginView"); };
+
 $("outBtn2").onclick = async () => { await sb.auth.signOut(); currentRole=null; show("loginView"); };
 
 applyLang();
