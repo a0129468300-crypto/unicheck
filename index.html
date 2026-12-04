@@ -102,6 +102,7 @@ h2{font-size:17px;margin:28px 0 0;padding-top:20px;border-top:1px solid var(--li
     <div class="msg" id="admMsg" role="alert"></div>
     <div id="nResult" dir="ltr" style="display:none;margin-top:12px;padding:12px;border:1px dashed var(--line);border-radius:14px;font-family:monospace;font-size:13px;word-break:break-all"></div>
     <button class="lang" id="catOpen" type="button" style="margin-top:18px;width:100%" data-t="catBtn"></button>
+    <button class="lang" id="opsOpen" type="button" style="margin-top:10px;width:100%" data-t="opsBtn"></button>
     <button class="lang" id="outBtn2" type="button" style="margin-top:10px;width:100%" data-t="logout"></button>
   </section>
 
@@ -140,6 +141,47 @@ h2{font-size:17px;margin:28px 0 0;padding-top:20px;border-top:1px solid var(--li
     <button class="lang" id="catBack" type="button" style="margin-top:22px;width:100%" data-t="back"></button>
   </section>
 
+  <section class="card hidden" id="opsView">
+    <h1 data-t="opsTitle"></h1>
+    <div class="msg" id="opsMsg" role="alert"></div>
+    <h2 data-t="semTitle"></h2>
+    <label for="sYear" data-t="semYear"></label>
+    <input id="sYear" dir="ltr" placeholder="2026-2027" autocomplete="off">
+    <label for="sTerm" data-t="semTerm"></label>
+    <select id="sTerm"><option>1</option><option>2</option><option>3</option></select>
+    <button class="main" id="addSemBtn" type="button" data-t="add"></button>
+    <div id="semList"></div>
+    <h2 data-t="roomTitle"></h2>
+    <label for="rCollege" data-t="admCollege"></label>
+    <select id="rCollege"></select>
+    <label for="rName" data-t="roomName"></label>
+    <input id="rName" autocomplete="off">
+    <button class="main" id="addRoomBtn" type="button" data-t="add"></button>
+    <div id="roomList"></div>
+    <h2 data-t="courseTitle"></h2>
+    <label for="cCollege" data-t="admCollege"></label>
+    <select id="cCollege"></select>
+    <label for="cDept" data-t="admDept"></label>
+    <select id="cDept"></select>
+    <label for="cLevel" data-t="admLevel"></label>
+    <select id="cLevel"></select>
+    <label for="cSem" data-t="cSemL"></label>
+    <select id="cSem"></select>
+    <label for="cDoc" data-t="cDocL"></label>
+    <select id="cDoc"></select>
+    <label for="cCode" data-t="cCodeL"></label>
+    <input id="cCode" dir="ltr" autocomplete="off">
+    <label for="cNameAr" data-t="nameAr"></label>
+    <input id="cNameAr" autocomplete="off">
+    <label for="cNameEn" data-t="nameEn"></label>
+    <input id="cNameEn" dir="ltr" autocomplete="off">
+    <label for="cCredit" data-t="cCreditL"></label>
+    <input id="cCredit" type="number" min="0" max="12" inputmode="numeric" dir="ltr">
+    <button class="main" id="addCourseBtn" type="button" data-t="add"></button>
+    <div id="courseList"></div>
+    <button class="lang" id="opsBack" type="button" style="margin-top:22px;width:100%" data-t="back"></button>
+  </section>
+
   <section class="card hidden" id="doneView">
     <h1 data-t="doneTitle"></h1>
     <p class="sub" id="doneRole"></p>
@@ -170,7 +212,7 @@ const T = {
     role:{admin:"الدور: إدارة",doctor:"الدور: دكتور",student:"الدور: طالب"},lang:"English",
     admTitle:"إنشاء حساب جديد",admSub:"أنشئ حساب دكتور أو طالب بكلمة مرور مؤقتة.",admRole:"نوع الحساب",optStudent:"طالب",optDoctor:"دكتور",admName:"الاسم الكامل",
     idStudent:"الرقم الجامعي",idDoctor:"البريد الإلكتروني",admCollege:"الكلية",admDept:"القسم",admLevel:"المستوى",admNone:"— بدون —",admPwHint:"تُولَّد كلمة مرور مؤقتة تلقائياً وتظهر بعد الإنشاء. سيُطلب منه تغييرها عند أول دخول.",admNoData:"لا توجد كليات أو أقسام. أضفها من قاعدة البيانات أولاً.",admBtn:"إنشاء الحساب",
-    manageTitle:"تعديل أو حذف",edit:"تعديل",cancel:"إلغاء",save:"حفظ التعديل",del:"حذف",delConfirm:"اضغط مرة أخرى للتأكيد",delHint:"الحذف يخفي العنصر من القوائم ولا يمسح الحسابات والسجلات المرتبطة به.",saveOk:"تم الحفظ.",delOk:"تم الحذف.",noRows:"لم يتغيّر شيء. قد لا تملك الصلاحية.",catBtn:"الكليات والأقسام والمستويات",catTitle:"الكليات والأقسام والمستويات",addCollege:"إضافة كلية",addDept:"إضافة قسم",addLevel:"إضافة مستوى",nameAr:"الاسم بالعربية",nameEn:"الاسم بالإنجليزية (اختياري)",add:"إضافة",back:"رجوع",lvlNext:"المستوى التالي: ",lvlAddBtn:"إضافة المستوى ",catFill:"اكتب الاسم بالعربية.",catPick:"اختر الكلية والقسم.",catOk:"تمت الإضافة.",catFail:"تعذّرت الإضافة.",admFill:"أكمل كل الحقول.",admOk:"تم إنشاء الحساب. انسخ كلمة المرور المؤقتة من الأسفل وسلّمها له.",admFail:"تعذّر إنشاء الحساب."},
+    manageTitle:"تعديل أو حذف",opsBtn:"الفصول والقاعات والمواد",opsTitle:"الفصول والقاعات والمواد",semTitle:"الفصل الدراسي",semYear:"السنة الدراسية",semTerm:"رقم الفصل",roomTitle:"القاعات",roomName:"اسم القاعة",courseTitle:"المواد",cSemL:"الفصل الدراسي",cDocL:"الدكتور",cCodeL:"رمز المادة",cCreditL:"الساعات المعتمدة (اختياري)",termWord:"الفصل ",curBadge:"✓ الحالي",setCur:"اجعله الحالي",courseFill:"أكمل: القسم والمستوى والفصل والدكتور والرمز والاسم.",semFill:"اكتب السنة الدراسية.",roomFill:"اختر الكلية واكتب اسم القاعة.",edit:"تعديل",cancel:"إلغاء",save:"حفظ التعديل",del:"حذف",delConfirm:"اضغط مرة أخرى للتأكيد",delHint:"الحذف يخفي العنصر من القوائم ولا يمسح الحسابات والسجلات المرتبطة به.",saveOk:"تم الحفظ.",delOk:"تم الحذف.",noRows:"لم يتغيّر شيء. قد لا تملك الصلاحية.",catBtn:"الكليات والأقسام والمستويات",catTitle:"الكليات والأقسام والمستويات",addCollege:"إضافة كلية",addDept:"إضافة قسم",addLevel:"إضافة مستوى",nameAr:"الاسم بالعربية",nameEn:"الاسم بالإنجليزية (اختياري)",add:"إضافة",back:"رجوع",lvlNext:"المستوى التالي: ",lvlAddBtn:"إضافة المستوى ",catFill:"اكتب الاسم بالعربية.",catPick:"اختر الكلية والقسم.",catOk:"تمت الإضافة.",catFail:"تعذّرت الإضافة.",admFill:"أكمل كل الحقول.",admOk:"تم إنشاء الحساب. انسخ كلمة المرور المؤقتة من الأسفل وسلّمها له.",admFail:"تعذّر إنشاء الحساب."},
   en:{loginTitle:"Sign in",loginSub:"Sign in to see your lectures and attendance.",idLabel:"Student ID or email",idHint:"Students use their university ID. Doctors use their email.",pwLabel:"Password",loginBtn:"Sign in",
     chgTitle:"Change your password",chgSub:"Your password is temporary. Choose a new one to continue.",newPw:"New password",newPw2:"Repeat the password",chgBtn:"Save password",
     doneTitle:"You're signed in",logout:"Sign out",
@@ -181,7 +223,7 @@ const T = {
     role:{admin:"Role: admin",doctor:"Role: doctor",student:"Role: student"},lang:"العربية",
     admTitle:"Create a new account",admSub:"Create a doctor or student account with a temporary password.",admRole:"Account type",optStudent:"Student",optDoctor:"Doctor",admName:"Full name",
     idStudent:"Student ID",idDoctor:"Email",admCollege:"College",admDept:"Department",admLevel:"Level",admNone:"— None —",admPwHint:"A temporary password is generated automatically and shown after creation. They'll be asked to change it on first sign-in.",admNoData:"No colleges or departments yet. Add them in the database first.",admBtn:"Create account",
-    manageTitle:"Edit or delete",edit:"Edit",cancel:"Cancel",save:"Save changes",del:"Delete",delConfirm:"Tap again to confirm",delHint:"Deleting hides the item from the lists. Accounts and records linked to it are kept.",saveOk:"Saved.",delOk:"Deleted.",noRows:"Nothing changed. You may not have permission.",catBtn:"Colleges, departments & levels",catTitle:"Colleges, departments & levels",addCollege:"Add a college",addDept:"Add a department",addLevel:"Add a level",nameAr:"Name in Arabic",nameEn:"Name in English (optional)",add:"Add",back:"Back",lvlNext:"Next level: ",lvlAddBtn:"Add level ",catFill:"Enter the Arabic name.",catPick:"Choose the college and department.",catOk:"Added.",catFail:"Couldn't add it.",admFill:"Fill in all fields.",admOk:"Account created. Copy the temporary password below and give it to them.",admFail:"Couldn't create the account."}
+    manageTitle:"Edit or delete",opsBtn:"Semesters, rooms & courses",opsTitle:"Semesters, rooms & courses",semTitle:"Semester",semYear:"Academic year",semTerm:"Term number",roomTitle:"Classrooms",roomName:"Room name",courseTitle:"Courses",cSemL:"Semester",cDocL:"Doctor",cCodeL:"Course code",cCreditL:"Credit hours (optional)",termWord:"Term ",curBadge:"✓ Current",setCur:"Make current",courseFill:"Fill in: department, level, semester, doctor, code and name.",semFill:"Enter the academic year.",roomFill:"Choose a college and enter the room name.",edit:"Edit",cancel:"Cancel",save:"Save changes",del:"Delete",delConfirm:"Tap again to confirm",delHint:"Deleting hides the item from the lists. Accounts and records linked to it are kept.",saveOk:"Saved.",delOk:"Deleted.",noRows:"Nothing changed. You may not have permission.",catBtn:"Colleges, departments & levels",catTitle:"Colleges, departments & levels",addCollege:"Add a college",addDept:"Add a department",addLevel:"Add a level",nameAr:"Name in Arabic",nameEn:"Name in English (optional)",add:"Add",back:"Back",lvlNext:"Next level: ",lvlAddBtn:"Add level ",catFill:"Enter the Arabic name.",catPick:"Choose the college and department.",catOk:"Added.",catFail:"Couldn't add it.",admFill:"Fill in all fields.",admOk:"Account created. Copy the temporary password below and give it to them.",admFail:"Couldn't create the account."}
 };
 let lang = "ar";
 try{ lang = localStorage.getItem("lang") || "ar"; }catch(e){}
@@ -195,11 +237,12 @@ function applyLang(){
   updateIdLabel();
   refreshCat();
   refreshManage();
+  renderOps();
   if(currentRole) $("doneRole").textContent = T[lang].role[currentRole] || "";
 }
 $("langBtn").onclick = () => { lang = lang==="ar" ? "en" : "ar"; try{localStorage.setItem("lang",lang)}catch(e){} applyLang(); };
 
-function show(view){ ["loginView","changeView","doneView","adminView","catView"].forEach(v => $(v).classList.toggle("hidden", v!==view)); }
+function show(view){ ["loginView","changeView","doneView","adminView","catView","opsView"].forEach(v => $(v).classList.toggle("hidden", v!==view)); }
 function say(id, key, kind){ const el=$(id); el.className="msg "+(kind||""); el.textContent = key ? T[lang][key] : ""; }
 
 // ---- Flow ----
@@ -262,7 +305,7 @@ $("chgBtn").onclick = async () => {
 $("outBtn").onclick = async () => { await sb.auth.signOut(); currentRole=null; show("loginView"); };
 
 let LISTS = { colleges:[], departments:[], levels:[] };
-const nm = o => (lang==="ar" ? o.name_ar : o.name_en) || o.name_ar || o.name_en || ("#"+o.id);
+const nm = o => (lang==="ar" ? o.name_ar : o.name_en) || o.name_ar || o.name_en || o.name || ("#"+o.id);
 function fill(sel, items, label, withNone){
   const cur = sel.value;
   sel.innerHTML = (withNone ? '<option value="">'+T[lang].admNone+'</option>' : '') +
@@ -296,6 +339,7 @@ async function loadLists(){
   refreshSelects();
   refreshCat();
   refreshManage();
+  loadOps();
   if(c.error||d.error||l.error){ say("admMsg","admFail","err"); $("admMsg").textContent += " ["+[c.error,d.error,l.error].filter(Boolean).map(e=>e.message).join(" | ")+"]"; }
   else if(!LISTS.colleges.length){ say("admMsg","admNoData","err"); }
 }
@@ -343,74 +387,75 @@ function refreshCat(){
 }
 $("lCollege").onchange = refreshCat;
 $("lDept").onchange = refreshCat;
-$("catOpen").onclick = () => { say("catMsg",""); refreshCat(); refreshManage(); show("catView"); };
+$("catOpen").onclick = () => { MSG = "catMsg"; say(MSG,""); refreshCat(); refreshManage(); show("catView"); };
 $("catBack").onclick = () => { say("admMsg",""); show("adminView"); };
 
 async function catInsert(btn, table, row, after){
-  say("catMsg","");
+  say(MSG,"");
   btn.disabled = true;
   try{
     const { error } = await sb.from(table).insert(row);
-    if(error){ say("catMsg","catFail","err"); $("catMsg").textContent += " ["+(error.code||"")+": "+error.message+"]"; }
-    else { await loadLists(); say("catMsg","catOk","ok"); if(after) after(); }
-  }catch(e){ say("catMsg","catFail","err"); $("catMsg").textContent += " ["+e.message+"]"; }
+    if(error){ say(MSG,"catFail","err"); $(MSG).textContent += " ["+(error.code||"")+": "+error.message+"]"; }
+    else { await loadLists(); say(MSG,"catOk","ok"); if(after) after(); }
+  }catch(e){ say(MSG,"catFail","err"); $(MSG).textContent += " ["+e.message+"]"; }
   btn.disabled = false;
   refreshCat();
 }
 $("addCollegeBtn").onclick = () => {
   const ar=$("cName").value.trim(), en=$("cNameEn").value.trim();
-  if(!ar){ say("catMsg","catFill","err"); return; }
+  if(!ar){ say(MSG,"catFill","err"); return; }
   catInsert($("addCollegeBtn"), "colleges", { name_ar:ar, name_en:en||null }, () => { $("cName").value = $("cNameEn").value = ""; });
 };
 $("addDeptBtn").onclick = () => {
   const ar=$("dName").value.trim(), en=$("dNameEn").value.trim(), cid=$("dCollege").value;
-  if(!ar){ say("catMsg","catFill","err"); return; }
-  if(!cid){ say("catMsg","catPick","err"); return; }
+  if(!ar){ say(MSG,"catFill","err"); return; }
+  if(!cid){ say(MSG,"catPick","err"); return; }
   catInsert($("addDeptBtn"), "departments", { college_id:Number(cid), name_ar:ar, name_en:en||null }, () => { $("dName").value = $("dNameEn").value = ""; });
 };
 $("addLevelBtn").onclick = () => {
   const did=$("lDept").value;
-  if(!did){ say("catMsg","catPick","err"); return; }
+  if(!did){ say(MSG,"catPick","err"); return; }
   catInsert($("addLevelBtn"), "academic_levels", { department_id:Number(did), level_number:nextLevelFor(did) });
 };
 
 // ---- Edit / delete ----
-let armed = null, armTimer = null, editing = null;
+let armed = null, armTimer = null, editing = null, MSG = "catMsg";
 function disarm(){ armed = null; clearTimeout(armTimer); }
 function mk(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
 function iconBtn(label, glyph, onclick){ const b=mk("button","ico",glyph); b.type="button"; b.title=label; b.setAttribute("aria-label",label); b.onclick=onclick; return b; }
 
 async function catUpdate(btn, table, id, patch, okKey){
-  say("catMsg","");
+  say(MSG,"");
   btn.disabled = true;
   try{
     const { data, error } = await sb.from(table).update(patch).eq("id", id).select();
-    if(error){ say("catMsg","catFail","err"); $("catMsg").textContent += " ["+(error.code||"")+": "+error.message+"]"; }
-    else if(!data || !data.length){ say("catMsg","noRows","err"); }
-    else { editing = null; disarm(); await loadLists(); say("catMsg",okKey,"ok"); }
-  }catch(e){ say("catMsg","catFail","err"); $("catMsg").textContent += " ["+e.message+"]"; }
+    if(error){ say(MSG,"catFail","err"); $(MSG).textContent += " ["+(error.code||"")+": "+error.message+"]"; }
+    else if(!data || !data.length){ say(MSG,"noRows","err"); }
+    else { editing = null; disarm(); await loadLists(); say(MSG,okKey,"ok"); }
+  }catch(e){ say(MSG,"catFail","err"); $(MSG).textContent += " ["+e.message+"]"; }
   btn.disabled = false;
 }
 
-function itemRow(table, o, isSub){
+function itemRow(table, o, isSub, colAr="name_ar", colEn="name_en", label){
   const wrap = mk("div", "mrow"+(isSub?" sub":""));
   const key = table+":"+o.id;
   if(editing === key){
-    const a = mk("input"); a.value = o.name_ar||""; a.placeholder = T[lang].nameAr;
-    const e = mk("input"); e.value = o.name_en||""; e.placeholder = T[lang].nameEn; e.dir = "ltr";
+    const a = mk("input"); a.value = o[colAr]||""; a.placeholder = T[lang].nameAr;
+    const e = mk("input"); e.value = (colEn && o[colEn])||""; e.placeholder = T[lang].nameEn; e.dir = "ltr";
     const bar = mk("div","mbar edit");
     const sv = mk("button","main",T[lang].save); sv.type = "button";
     sv.onclick = () => {
       const ar = a.value.trim();
-      if(!ar){ say("catMsg","catFill","err"); return; }
-      catUpdate(sv, table, o.id, { name_ar:ar, name_en:e.value.trim()||null }, "saveOk");
+      if(!ar){ say(MSG,"catFill","err"); return; }
+      const patch = {}; patch[colAr] = ar; if(colEn) patch[colEn] = e.value.trim() || (table==="courses" ? ar : null);
+      catUpdate(sv, table, o.id, patch, "saveOk");
     };
     const cn = mk("button","lang",T[lang].cancel); cn.type = "button";
     cn.onclick = () => { editing = null; renderManage(); };
-    bar.append(sv, cn); wrap.append(a, e, bar);
+    bar.append(sv, cn); wrap.append(a, ...(colEn ? [e] : []), bar);
     return wrap;
   }
-  wrap.append(mk("span","mname",nm(o)));
+  wrap.append(mk("span","mname",label||nm(o)));
   const bar = mk("span","mbar");
   bar.append(iconBtn(T[lang].edit, "✎", () => { disarm(); editing = key; renderManage(); }));
   const isArmed = armed === key;
@@ -437,6 +482,74 @@ function renderManage(){
   });
 }
 function refreshManage(){ renderManage(); }
+
+// ---- Semesters / classrooms / courses ----
+let OPS = { sem:[], rooms:[], courses:[], docs:[] };
+async function loadOps(){
+  const r = await Promise.all([
+    sb.from("academic_semesters").select("id,academic_year,term,is_current").order("id",{ascending:false}),
+    sb.from("classrooms").select("id,college_id,name").eq("is_active",true).order("id"),
+    sb.from("courses").select("id,department_id,level_id,semester_id,code,name_ar,name_en,credit_hours,doctor_id").eq("is_active",true).order("id"),
+    sb.from("users").select("id,full_name").eq("role","doctor").eq("is_active",true)
+  ]);
+  OPS = { sem:r[0].data||[], rooms:r[1].data||[], courses:r[2].data||[], docs:r[3].data||[] };
+  renderOps();
+  const bad = r.find(x => x.error);
+  if(bad){ MSG = "opsMsg"; say(MSG,"catFail","err"); $(MSG).textContent += " ["+bad.error.message+"]"; }
+}
+const semLabel = x => x.academic_year+" — "+T[lang].termWord+x.term;
+function renderOps(){
+  fill($("rCollege"), LISTS.colleges, nm, false);
+  fill($("cCollege"), LISTS.colleges, nm, false);
+  fill($("cDept"), LISTS.departments.filter(d => String(d.college_id)===$("cCollege").value), nm, false);
+  const did = $("cDept").value;
+  fill($("cLevel"), LISTS.levels.filter(l => String(l.department_id)===did).sort((a,b)=>a.level_number-b.level_number), l => (lang==="ar" ? "المستوى " : "Level ")+l.level_number, false);
+  fill($("cSem"), OPS.sem, semLabel, false);
+  fill($("cDoc"), OPS.docs, d => d.full_name || ("#"+d.id), false);
+  const sl = $("semList"); sl.textContent = "";
+  OPS.sem.forEach(x => {
+    const row = mk("div","mrow"); row.append(mk("span","mname",semLabel(x)));
+    if(x.is_current) row.append(mk("span","hint",T[lang].curBadge));
+    else { const b = mk("button","lang",T[lang].setCur); b.type = "button"; b.onclick = () => setCurrent(x.id, b); row.append(b); }
+    sl.append(row);
+  });
+  const rl = $("roomList"); rl.textContent = "";
+  OPS.rooms.forEach(x => { const c = LISTS.colleges.find(k => k.id===x.college_id); rl.append(itemRow("classrooms", x, false, "name", null, (c ? nm(c)+" — " : "")+x.name)); });
+  const cl = $("courseList"); cl.textContent = "";
+  OPS.courses.forEach(x => cl.append(itemRow("courses", x, false, "name_ar", "name_en", x.code+" — "+nm(x))));
+}
+async function setCurrent(id, btn){
+  say(MSG,""); btn.disabled = true;
+  try{
+    const a = await sb.from("academic_semesters").update({ is_current:false }).neq("id", id);
+    if(a.error) throw a.error;
+    const b = await sb.from("academic_semesters").update({ is_current:true }).eq("id", id).select();
+    if(b.error) throw b.error;
+    if(!b.data.length) throw { message:T[lang].noRows };
+    await loadOps(); say(MSG,"saveOk","ok");
+  }catch(e){ say(MSG,"catFail","err"); $(MSG).textContent += " ["+e.message+"]"; }
+  btn.disabled = false;
+}
+$("cCollege").onchange = renderOps;
+$("cDept").onchange = renderOps;
+$("opsOpen").onclick = () => { MSG = "opsMsg"; say(MSG,""); renderOps(); show("opsView"); };
+$("opsBack").onclick = () => { say("admMsg",""); show("adminView"); };
+$("addSemBtn").onclick = () => {
+  const y = $("sYear").value.trim();
+  if(!y){ say(MSG,"semFill","err"); return; }
+  catInsert($("addSemBtn"), "academic_semesters", { academic_year:y, term:Number($("sTerm").value), is_current:OPS.sem.length===0 }, () => { $("sYear").value = ""; });
+};
+$("addRoomBtn").onclick = () => {
+  const n = $("rName").value.trim(), c = $("rCollege").value;
+  if(!n || !c){ say(MSG,"roomFill","err"); return; }
+  catInsert($("addRoomBtn"), "classrooms", { college_id:Number(c), name:n }, () => { $("rName").value = ""; });
+};
+$("addCourseBtn").onclick = () => {
+  const code=$("cCode").value.trim(), ar=$("cNameAr").value.trim(), en=$("cNameEn").value.trim(), cr=$("cCredit").value;
+  const dept=$("cDept").value, lvl=$("cLevel").value, sem=$("cSem").value, doc=$("cDoc").value;
+  if(!code || !ar || !dept || !lvl || !sem || !doc){ say(MSG,"courseFill","err"); return; }
+  catInsert($("addCourseBtn"), "courses", { department_id:Number(dept), level_id:Number(lvl), semester_id:Number(sem), doctor_id:doc, code, name_ar:ar, name_en:en||ar, credit_hours:cr===""?null:Number(cr) }, () => { $("cCode").value = $("cNameAr").value = $("cNameEn").value = $("cCredit").value = ""; });
+};
 
 $("outBtn2").onclick = async () => { await sb.auth.signOut(); currentRole=null; show("loginView"); };
 
