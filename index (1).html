@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B2A5B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>UniCheck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0B2A5B;--accent:#38BDF8;--bg:#F4F7FB;--card:#FFFFFF;--text:#0B2A5B;--muted:#5B6B86;--line:#D5DEEB;--bad:#B91C1C;--good:#15803D}
+@media (prefers-color-scheme:dark){:root{--bg:#071326;--card:#10213D;--text:#F1F5F9;--muted:#9FB0CC;--line:#23395F;--primary:#38BDF8}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--text);padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);display:flex;justify-content:center}
+main{width:100%;max-width:420px;padding:32px 0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px}
+.brand{font-weight:800;font-size:28px;letter-spacing:.2px}
+.brand span{color:var(--accent)}
+button.lang{font:inherit;font-weight:600;background:none;border:1px solid var(--line);color:var(--text);border-radius:14px;min-height:44px;padding:0 16px;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+h1{font-size:22px;margin:0 0 6px;font-weight:700}
+p.sub{margin:0 0 20px;color:var(--muted);font-size:15px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input{width:100%;min-height:48px;font:inherit;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:14px;padding:0 14px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+button.main{width:100%;min-height:48px;margin-top:22px;font:inherit;font-weight:700;font-size:16px;color:#fff;background:#0B2A5B;border:0;border-radius:14px;cursor:pointer}
+@media (prefers-color-scheme:dark){button.main{background:#38BDF8;color:#071326}}
+button.main[disabled]{opacity:.6}
+.msg{margin-top:16px;font-size:14px;min-height:20px}
+.msg.err{color:var(--bad)}.msg.ok{color:var(--good)}
+@media (prefers-color-scheme:dark){.msg.err{color:#FCA5A5}.msg.ok{color:#86EFAC}}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="brand">Uni<span>Check</span></div>
+    <button class="lang" id="langBtn" type="button">English</button>
+  </div>
+
+  <section class="card" id="loginView">
+    <h1 data-t="loginTitle"></h1>
+    <p class="sub" data-t="loginSub"></p>
+    <label for="id" data-t="idLabel"></label>
+    <input id="id" autocomplete="username" inputmode="email" dir="ltr">
+    <div class="hint" data-t="idHint"></div>
+    <label for="pw" data-t="pwLabel"></label>
+    <input id="pw" type="password" autocomplete="current-password" dir="ltr">
+    <button class="main" id="loginBtn" type="button" data-t="loginBtn"></button>
+    <div class="msg" id="loginMsg" role="alert"></div>
+  </section>
+
+  <section class="card hidden" id="changeView">
+    <h1 data-t="chgTitle"></h1>
+    <p class="sub" data-t="chgSub"></p>
+    <label for="np" data-t="newPw"></label>
+    <input id="np" type="password" autocomplete="new-password" dir="ltr">
+    <label for="np2" data-t="newPw2"></label>
+    <input id="np2" type="password" autocomplete="new-password" dir="ltr">
+    <button class="main" id="chgBtn" type="button" data-t="chgBtn"></button>
+    <div class="msg" id="chgMsg" role="alert"></div>
+  </section>
+
+  <section class="card hidden" id="doneView">
+    <h1 data-t="doneTitle"></h1>
+    <p class="sub" id="doneRole"></p>
+    <button class="main" id="outBtn" type="button" data-t="logout"></button>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// ---- Settings ----
+const SUPABASE_URL = "https://qtcjnzddzvvftwzagghx.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Wwiv8-yRYvmLdHeLU6FkHw_2myFzWep";
+// Student login: the hidden email domain used by create-user (not set yet).
+// Example: "students.unicheck.app" -> student 12345 signs in as 12345@students.unicheck.app
+const STUDENT_EMAIL_DOMAIN = "students.unicheck.app"; // guess: fix if student sign-in fails
+
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// ---- Text ----
+const T = {
+  ar:{loginTitle:"تسجيل الدخول",loginSub:"ادخل للوصول إلى محاضراتك وحضورك.",idLabel:"الرقم الجامعي أو البريد الإلكتروني",idHint:"الطالب يدخل برقمه الجامعي، والدكتور ببريده.",pwLabel:"كلمة المرور",loginBtn:"دخول",
+    chgTitle:"غيّر كلمة المرور",chgSub:"كلمة مرورك مؤقتة. اختر كلمة مرور جديدة للمتابعة.",newPw:"كلمة المرور الجديدة",newPw2:"أعد كتابة كلمة المرور",chgBtn:"حفظ كلمة المرور",
+    doneTitle:"تم تسجيل الدخول",logout:"تسجيل الخروج",
+    fillAll:"اكتب بيانات الدخول كاملة.",badLogin:"بيانات الدخول غير صحيحة.",inactive:"هذا الحساب معطّل. تواصل مع الإدارة.",
+    noStudent:"دخول الطلاب بالرقم الجامعي لم يُفعَّل بعد. استخدم البريد الإلكتروني حالياً.",
+    short:"كلمة المرور يجب أن تكون 8 أحرف على الأقل.",mismatch:"كلمتا المرور غير متطابقتين.",chgFail:"تعذّر تغيير كلمة المرور. حاول مرة أخرى.",chgOk:"تم تغيير كلمة المرور.",
+    profileFail:"تعذّر قراءة بيانات الحساب. حاول مرة أخرى.",
+    role:{admin:"الدور: إدارة",doctor:"الدور: دكتور",student:"الدور: طالب"},lang:"English"},
+  en:{loginTitle:"Sign in",loginSub:"Sign in to see your lectures and attendance.",idLabel:"Student ID or email",idHint:"Students use their university ID. Doctors use their email.",pwLabel:"Password",loginBtn:"Sign in",
+    chgTitle:"Change your password",chgSub:"Your password is temporary. Choose a new one to continue.",newPw:"New password",newPw2:"Repeat the password",chgBtn:"Save password",
+    doneTitle:"You're signed in",logout:"Sign out",
+    fillAll:"Enter your sign-in details.",badLogin:"Incorrect sign-in details.",inactive:"This account is disabled. Contact the administration.",
+    noStudent:"Student ID sign-in isn't enabled yet. Use your email for now.",
+    short:"Password must be at least 8 characters.",mismatch:"The passwords don't match.",chgFail:"Couldn't change the password. Try again.",chgOk:"Password changed.",
+    profileFail:"Couldn't read the account details. Try again.",
+    role:{admin:"Role: admin",doctor:"Role: doctor",student:"Role: student"},lang:"العربية"}
+};
+let lang = localStorage.getItem("lang") || "ar";
+try{}catch(e){}
+const $ = id => document.getElementById(id);
+
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = T[lang][el.dataset.t]);
+  $("langBtn").textContent = T[lang].lang;
+  if(currentRole) $("doneRole").textContent = T[lang].role[currentRole] || "";
+}
+$("langBtn").onclick = () => { lang = lang==="ar" ? "en" : "ar"; try{localStorage.setItem("lang",lang)}catch(e){} applyLang(); };
+
+function show(view){ ["loginView","changeView","doneView"].forEach(v => $(v).classList.toggle("hidden", v!==view)); }
+function say(id, key, kind){ const el=$(id); el.className="msg "+(kind||""); el.textContent = key ? T[lang][key] : ""; }
+
+// ---- Flow ----
+let currentRole = null;
+
+async function afterLogin(){
+  const { data:{ user } } = await sb.auth.getUser();
+  if(!user){ show("loginView"); return; }
+  const { data, error } = await sb.from("users").select("*").eq("id", user.id).maybeSingle();
+  if(error || !data){
+    await sb.auth.signOut(); show("loginView"); say("loginMsg","profileFail","err");
+    $("loginMsg").textContent += " [" + (error ? (error.code+": "+error.message) : "no row for "+user.id) + "]";
+    return;
+  }
+  if(data.is_active === false){ await sb.auth.signOut(); show("loginView"); say("loginMsg","inactive","err"); return; }
+  currentRole = data.role;
+  if(data.must_change_password){ show("changeView"); return; }
+  $("doneRole").textContent = T[lang].role[currentRole] || "";
+  show("doneView");
+}
+
+$("loginBtn").onclick = async () => {
+  let id = $("id").value.trim(), pw = $("pw").value;
+  say("loginMsg","");
+  if(!id || !pw){ say("loginMsg","fillAll","err"); return; }
+  if(!id.includes("@")){
+    if(!STUDENT_EMAIL_DOMAIN){ say("loginMsg","noStudent","err"); return; }
+    id = id + "@" + STUDENT_EMAIL_DOMAIN;
+  }
+  $("loginBtn").disabled = true;
+  const { error } = await sb.auth.signInWithPassword({ email:id, password:pw });
+  $("loginBtn").disabled = false;
+  if(error){ say("loginMsg","badLogin","err"); return; }
+  $("pw").value = "";
+  await afterLogin();
+};
+
+$("chgBtn").onclick = async () => {
+  const a=$("np").value, b=$("np2").value;
+  say("chgMsg","");
+  if(a.length < 8){ say("chgMsg","short","err"); return; }
+  if(a !== b){ say("chgMsg","mismatch","err"); return; }
+  $("chgBtn").disabled = true;
+  try{
+    const { data:{ session } } = await sb.auth.getSession();
+    const r = await fetch(SUPABASE_URL + "/functions/v1/change-password", {
+      method:"POST",
+      headers:{ "Content-Type":"application/json", "Authorization":"Bearer "+session.access_token, "apikey":SUPABASE_KEY },
+      body: JSON.stringify({ new_password:a })
+    });
+    if(!r.ok) throw new Error(r.status);
+    say("chgMsg","chgOk","ok");
+    $("np").value = $("np2").value = "";
+    await afterLogin();
+  }catch(e){ say("chgMsg","chgFail","err"); }
+  $("chgBtn").disabled = false;
+};
+
+$("outBtn").onclick = async () => { await sb.auth.signOut(); currentRole=null; show("loginView"); };
+
+applyLang();
+afterLogin();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
+</script>
+</body>
+</html>
