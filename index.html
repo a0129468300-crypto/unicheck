@@ -78,11 +78,18 @@ button.main[disabled]{opacity:.6}
     <input id="nName" autocomplete="off">
     <label for="nId" id="nIdLabel"></label>
     <input id="nId" autocomplete="off" dir="ltr">
-    <label for="nPw" data-t="admPw"></label>
-    <input id="nPw" autocomplete="off" dir="ltr">
+    <label for="nCollege" data-t="admCollege"></label>
+    <select id="nCollege"></select>
+    <label for="nDept" data-t="admDept"></label>
+    <select id="nDept"></select>
+    <div id="levelWrap">
+      <label for="nLevel" data-t="admLevel"></label>
+      <select id="nLevel"></select>
+    </div>
     <div class="hint" data-t="admPwHint"></div>
     <button class="main" id="createBtn" type="button" data-t="admBtn"></button>
     <div class="msg" id="admMsg" role="alert"></div>
+    <div id="nResult" dir="ltr" style="display:none;margin-top:12px;padding:12px;border:1px dashed var(--line);border-radius:14px;font-family:monospace;font-size:13px;word-break:break-all"></div>
     <button class="lang" id="outBtn2" type="button" style="margin-top:18px;width:100%" data-t="logout"></button>
   </section>
 
@@ -100,7 +107,7 @@ const SUPABASE_URL = "https://qtcjnzddzvvftwzagghx.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Wwiv8-yRYvmLdHeLU6FkHw_2myFzWep";
 // Student login: the hidden email domain used by create-user (not set yet).
 // Example: "students.unicheck.app" -> student 12345 signs in as 12345@students.unicheck.app
-const STUDENT_EMAIL_DOMAIN = "students.unicheck.app"; // guess: fix if student sign-in fails
+const STUDENT_EMAIL_DOMAIN = "student.unicheck.local"; // from create-user: <id>@student.unicheck.local
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -115,8 +122,8 @@ const T = {
     profileFail:"تعذّر قراءة بيانات الحساب. حاول مرة أخرى.",
     role:{admin:"الدور: إدارة",doctor:"الدور: دكتور",student:"الدور: طالب"},lang:"English",
     admTitle:"إنشاء حساب جديد",admSub:"أنشئ حساب دكتور أو طالب بكلمة مرور مؤقتة.",admRole:"نوع الحساب",optStudent:"طالب",optDoctor:"دكتور",admName:"الاسم الكامل",
-    idStudent:"الرقم الجامعي",idDoctor:"البريد الإلكتروني",admPw:"كلمة المرور المؤقتة",admPwHint:"8 أحرف على الأقل. سيُطلب منه تغييرها عند أول دخول.",admBtn:"إنشاء الحساب",
-    admFill:"أكمل كل الحقول.",admShort:"كلمة المرور المؤقتة 8 أحرف على الأقل.",admOk:"تم إنشاء الحساب.",admFail:"تعذّر إنشاء الحساب."},
+    idStudent:"الرقم الجامعي",idDoctor:"البريد الإلكتروني",admCollege:"الكلية",admDept:"القسم",admLevel:"المستوى",admNone:"— بدون —",admPwHint:"تُولَّد كلمة مرور مؤقتة تلقائياً وتظهر بعد الإنشاء. سيُطلب منه تغييرها عند أول دخول.",admNoData:"لا توجد كليات أو أقسام. أضفها من قاعدة البيانات أولاً.",admBtn:"إنشاء الحساب",
+    admFill:"أكمل كل الحقول.",admOk:"تم إنشاء الحساب. انسخ كلمة المرور المؤقتة من الأسفل وسلّمها له.",admFail:"تعذّر إنشاء الحساب."},
   en:{loginTitle:"Sign in",loginSub:"Sign in to see your lectures and attendance.",idLabel:"Student ID or email",idHint:"Students use their university ID. Doctors use their email.",pwLabel:"Password",loginBtn:"Sign in",
     chgTitle:"Change your password",chgSub:"Your password is temporary. Choose a new one to continue.",newPw:"New password",newPw2:"Repeat the password",chgBtn:"Save password",
     doneTitle:"You're signed in",logout:"Sign out",
@@ -126,8 +133,8 @@ const T = {
     profileFail:"Couldn't read the account details. Try again.",
     role:{admin:"Role: admin",doctor:"Role: doctor",student:"Role: student"},lang:"العربية",
     admTitle:"Create a new account",admSub:"Create a doctor or student account with a temporary password.",admRole:"Account type",optStudent:"Student",optDoctor:"Doctor",admName:"Full name",
-    idStudent:"Student ID",idDoctor:"Email",admPw:"Temporary password",admPwHint:"At least 8 characters. They'll be asked to change it on first sign-in.",admBtn:"Create account",
-    admFill:"Fill in all fields.",admShort:"Temporary password must be at least 8 characters.",admOk:"Account created.",admFail:"Couldn't create the account."}
+    idStudent:"Student ID",idDoctor:"Email",admCollege:"College",admDept:"Department",admLevel:"Level",admNone:"— None —",admPwHint:"A temporary password is generated automatically and shown after creation. They'll be asked to change it on first sign-in.",admNoData:"No colleges or departments yet. Add them in the database first.",admBtn:"Create account",
+    admFill:"Fill in all fields.",admOk:"Account created. Copy the temporary password below and give it to them.",admFail:"Couldn't create the account."}
 };
 let lang = localStorage.getItem("lang") || "ar";
 try{}catch(e){}
@@ -163,6 +170,7 @@ async function afterLogin(){
   if(data.must_change_password){ show("changeView"); return; }
   $("doneRole").textContent = T[lang].role[currentRole] || "";
   show(currentRole === "admin" ? "adminView" : "doneView");
+  if(currentRole === "admin") loadLists();
 }
 
 $("loginBtn").onclick = async () => {
@@ -204,20 +212,54 @@ $("chgBtn").onclick = async () => {
 
 $("outBtn").onclick = async () => { await sb.auth.signOut(); currentRole=null; show("loginView"); };
 
+let LISTS = { colleges:[], departments:[], levels:[] };
+const nm = o => (lang==="ar" ? o.name_ar : o.name_en) || o.name_ar || o.name_en || ("#"+o.id);
+function fill(sel, items, label, withNone){
+  const cur = sel.value;
+  sel.innerHTML = (withNone ? '<option value="">'+T[lang].admNone+'</option>' : '') +
+    items.map(o => '<option value="'+o.id+'">'+label(o)+'</option>').join("");
+  if([...sel.options].some(o => o.value===cur)) sel.value = cur;
+}
+function refreshSelects(){
+  const isDoc = $("nRole").value === "doctor";
+  fill($("nCollege"), LISTS.colleges, nm, false);
+  const cid = $("nCollege").value;
+  const depts = LISTS.departments.filter(d => String(d.college_id)===cid);
+  fill($("nDept"), depts, nm, isDoc);
+  const did = $("nDept").value;
+  const lvls = LISTS.levels.filter(l => String(l.department_id)===did).sort((a,b)=>a.level_number-b.level_number);
+  fill($("nLevel"), lvls, l => (lang==="ar" ? "المستوى " : "Level ")+l.level_number, false);
+  $("levelWrap").style.display = isDoc ? "none" : "";
+}
 function updateIdLabel(){
   const isDoc = $("nRole").value === "doctor";
   $("nIdLabel").textContent = T[lang][isDoc ? "idDoctor" : "idStudent"];
-  $("nId").inputMode = isDoc ? "email" : "numeric";
+  $("nId").inputMode = isDoc ? "email" : "text";
+  refreshSelects();
+}
+async function loadLists(){
+  const [c,d,l] = await Promise.all([
+    sb.from("colleges").select("id,name_ar,name_en").eq("is_active",true).order("id"),
+    sb.from("departments").select("id,college_id,name_ar,name_en").eq("is_active",true).order("id"),
+    sb.from("academic_levels").select("id,department_id,level_number")
+  ]);
+  LISTS = { colleges:c.data||[], departments:d.data||[], levels:l.data||[] };
+  refreshSelects();
+  if(c.error||d.error||l.error){ say("admMsg","admFail","err"); $("admMsg").textContent += " ["+[c.error,d.error,l.error].filter(Boolean).map(e=>e.message).join(" | ")+"]"; }
+  else if(!LISTS.colleges.length){ say("admMsg","admNoData","err"); }
 }
 $("nRole").onchange = updateIdLabel;
+$("nCollege").onchange = refreshSelects;
+$("nDept").onchange = refreshSelects;
 
 $("createBtn").onclick = async () => {
-  const role=$("nRole").value, name=$("nName").value.trim(), id=$("nId").value.trim(), pw=$("nPw").value;
-  say("admMsg","");
-  if(!name || !id || !pw){ say("admMsg","admFill","err"); return; }
-  if(pw.length < 8){ say("admMsg","admShort","err"); return; }
-  const body = { role, full_name:name, temp_password:pw };
-  if(role === "doctor") body.email = id; else body.student_number = id;
+  const role=$("nRole").value, name=$("nName").value.trim(), id=$("nId").value.trim();
+  say("admMsg",""); $("nResult").style.display="none";
+  const dept=$("nDept").value, college=$("nCollege").value, level=$("nLevel").value;
+  if(!name || !id || !college || (role==="student" && (!dept || !level))){ say("admMsg","admFill","err"); return; }
+  const body = { role, full_name:name };
+  if(role === "doctor"){ body.email = id; body.college_id = Number(college); if(dept) body.department_id = Number(dept); }
+  else { body.university_number = id; body.department_id = Number(dept); body.level_id = Number(level); }
   $("createBtn").disabled = true;
   try{
     const { data:{ session } } = await sb.auth.getSession();
@@ -228,7 +270,7 @@ $("createBtn").onclick = async () => {
     });
     const txt = await r.text();
     if(!r.ok){ say("admMsg","admFail","err"); $("admMsg").textContent += " [" + r.status + ": " + txt.slice(0,300) + "]"; }
-    else { say("admMsg","admOk","ok"); $("nName").value = $("nId").value = $("nPw").value = ""; }
+    else { say("admMsg","admOk","ok"); $("nResult").textContent = txt; $("nResult").style.display="block"; $("nName").value = $("nId").value = ""; }
   }catch(e){ say("admMsg","admFail","err"); $("admMsg").textContent += " [" + e.message + "]"; }
   $("createBtn").disabled = false;
 };
