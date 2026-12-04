@@ -123,6 +123,26 @@ h2{font-size:17px;margin:28px 0 0;padding-top:20px;border-top:1px solid var(--li
     <div class="hint" id="lInfo"></div>
     <button class="main" id="addLevelBtn" type="button"></button>
 
+    <h2 data-t="manageTitle"></h2>
+    <label for="mCollege" data-t="admCollege"></label>
+    <select id="mCollege"></select>
+    <label for="mcName" data-t="nameAr"></label>
+    <input id="mcName" autocomplete="off">
+    <label for="mcNameEn" data-t="nameEn"></label>
+    <input id="mcNameEn" autocomplete="off" dir="ltr">
+    <button class="main" id="saveCollegeBtn" type="button" data-t="save"></button>
+    <button class="lang" id="delCollegeBtn" type="button" style="margin-top:10px;width:100%;color:var(--bad)" data-t="del"></button>
+
+    <label for="mDept" data-t="admDept" style="margin-top:26px"></label>
+    <select id="mDept"></select>
+    <label for="mdName" data-t="nameAr"></label>
+    <input id="mdName" autocomplete="off">
+    <label for="mdNameEn" data-t="nameEn"></label>
+    <input id="mdNameEn" autocomplete="off" dir="ltr">
+    <button class="main" id="saveDeptBtn" type="button" data-t="save"></button>
+    <button class="lang" id="delDeptBtn" type="button" style="margin-top:10px;width:100%;color:var(--bad)" data-t="del"></button>
+    <div class="hint" data-t="delHint"></div>
+
     <button class="lang" id="catBack" type="button" style="margin-top:22px;width:100%" data-t="back"></button>
   </section>
 
@@ -156,7 +176,7 @@ const T = {
     role:{admin:"الدور: إدارة",doctor:"الدور: دكتور",student:"الدور: طالب"},lang:"English",
     admTitle:"إنشاء حساب جديد",admSub:"أنشئ حساب دكتور أو طالب بكلمة مرور مؤقتة.",admRole:"نوع الحساب",optStudent:"طالب",optDoctor:"دكتور",admName:"الاسم الكامل",
     idStudent:"الرقم الجامعي",idDoctor:"البريد الإلكتروني",admCollege:"الكلية",admDept:"القسم",admLevel:"المستوى",admNone:"— بدون —",admPwHint:"تُولَّد كلمة مرور مؤقتة تلقائياً وتظهر بعد الإنشاء. سيُطلب منه تغييرها عند أول دخول.",admNoData:"لا توجد كليات أو أقسام. أضفها من قاعدة البيانات أولاً.",admBtn:"إنشاء الحساب",
-    catBtn:"الكليات والأقسام والمستويات",catTitle:"الكليات والأقسام والمستويات",addCollege:"إضافة كلية",addDept:"إضافة قسم",addLevel:"إضافة مستوى",nameAr:"الاسم بالعربية",nameEn:"الاسم بالإنجليزية (اختياري)",add:"إضافة",back:"رجوع",lvlNext:"المستوى التالي: ",lvlAddBtn:"إضافة المستوى ",catFill:"اكتب الاسم بالعربية.",catPick:"اختر الكلية والقسم.",catOk:"تمت الإضافة.",catFail:"تعذّرت الإضافة.",admFill:"أكمل كل الحقول.",admOk:"تم إنشاء الحساب. انسخ كلمة المرور المؤقتة من الأسفل وسلّمها له.",admFail:"تعذّر إنشاء الحساب."},
+    manageTitle:"تعديل أو حذف",save:"حفظ التعديل",del:"حذف",delConfirm:"اضغط مرة أخرى للتأكيد",delHint:"الحذف يخفي العنصر من القوائم ولا يمسح الحسابات والسجلات المرتبطة به.",saveOk:"تم الحفظ.",delOk:"تم الحذف.",noRows:"لم يتغيّر شيء. قد لا تملك الصلاحية.",catBtn:"الكليات والأقسام والمستويات",catTitle:"الكليات والأقسام والمستويات",addCollege:"إضافة كلية",addDept:"إضافة قسم",addLevel:"إضافة مستوى",nameAr:"الاسم بالعربية",nameEn:"الاسم بالإنجليزية (اختياري)",add:"إضافة",back:"رجوع",lvlNext:"المستوى التالي: ",lvlAddBtn:"إضافة المستوى ",catFill:"اكتب الاسم بالعربية.",catPick:"اختر الكلية والقسم.",catOk:"تمت الإضافة.",catFail:"تعذّرت الإضافة.",admFill:"أكمل كل الحقول.",admOk:"تم إنشاء الحساب. انسخ كلمة المرور المؤقتة من الأسفل وسلّمها له.",admFail:"تعذّر إنشاء الحساب."},
   en:{loginTitle:"Sign in",loginSub:"Sign in to see your lectures and attendance.",idLabel:"Student ID or email",idHint:"Students use their university ID. Doctors use their email.",pwLabel:"Password",loginBtn:"Sign in",
     chgTitle:"Change your password",chgSub:"Your password is temporary. Choose a new one to continue.",newPw:"New password",newPw2:"Repeat the password",chgBtn:"Save password",
     doneTitle:"You're signed in",logout:"Sign out",
@@ -167,7 +187,7 @@ const T = {
     role:{admin:"Role: admin",doctor:"Role: doctor",student:"Role: student"},lang:"العربية",
     admTitle:"Create a new account",admSub:"Create a doctor or student account with a temporary password.",admRole:"Account type",optStudent:"Student",optDoctor:"Doctor",admName:"Full name",
     idStudent:"Student ID",idDoctor:"Email",admCollege:"College",admDept:"Department",admLevel:"Level",admNone:"— None —",admPwHint:"A temporary password is generated automatically and shown after creation. They'll be asked to change it on first sign-in.",admNoData:"No colleges or departments yet. Add them in the database first.",admBtn:"Create account",
-    catBtn:"Colleges, departments & levels",catTitle:"Colleges, departments & levels",addCollege:"Add a college",addDept:"Add a department",addLevel:"Add a level",nameAr:"Name in Arabic",nameEn:"Name in English (optional)",add:"Add",back:"Back",lvlNext:"Next level: ",lvlAddBtn:"Add level ",catFill:"Enter the Arabic name.",catPick:"Choose the college and department.",catOk:"Added.",catFail:"Couldn't add it.",admFill:"Fill in all fields.",admOk:"Account created. Copy the temporary password below and give it to them.",admFail:"Couldn't create the account."}
+    manageTitle:"Edit or delete",save:"Save changes",del:"Delete",delConfirm:"Tap again to confirm",delHint:"Deleting hides the item from the lists. Accounts and records linked to it are kept.",saveOk:"Saved.",delOk:"Deleted.",noRows:"Nothing changed. You may not have permission.",catBtn:"Colleges, departments & levels",catTitle:"Colleges, departments & levels",addCollege:"Add a college",addDept:"Add a department",addLevel:"Add a level",nameAr:"Name in Arabic",nameEn:"Name in English (optional)",add:"Add",back:"Back",lvlNext:"Next level: ",lvlAddBtn:"Add level ",catFill:"Enter the Arabic name.",catPick:"Choose the college and department.",catOk:"Added.",catFail:"Couldn't add it.",admFill:"Fill in all fields.",admOk:"Account created. Copy the temporary password below and give it to them.",admFail:"Couldn't create the account."}
 };
 let lang = "ar";
 try{ lang = localStorage.getItem("lang") || "ar"; }catch(e){}
@@ -180,6 +200,7 @@ function applyLang(){
   $("langBtn").textContent = T[lang].lang;
   updateIdLabel();
   refreshCat();
+  refreshManage();
   if(currentRole) $("doneRole").textContent = T[lang].role[currentRole] || "";
 }
 $("langBtn").onclick = () => { lang = lang==="ar" ? "en" : "ar"; try{localStorage.setItem("lang",lang)}catch(e){} applyLang(); };
@@ -280,6 +301,7 @@ async function loadLists(){
   LISTS = { colleges:c.data||[], departments:d.data||[], levels:l.data||[] };
   refreshSelects();
   refreshCat();
+  refreshManage();
   if(c.error||d.error||l.error){ say("admMsg","admFail","err"); $("admMsg").textContent += " ["+[c.error,d.error,l.error].filter(Boolean).map(e=>e.message).join(" | ")+"]"; }
   else if(!LISTS.colleges.length){ say("admMsg","admNoData","err"); }
 }
@@ -327,7 +349,7 @@ function refreshCat(){
 }
 $("lCollege").onchange = refreshCat;
 $("lDept").onchange = refreshCat;
-$("catOpen").onclick = () => { say("catMsg",""); refreshCat(); show("catView"); };
+$("catOpen").onclick = () => { say("catMsg",""); refreshCat(); refreshManage(); show("catView"); };
 $("catBack").onclick = () => { say("admMsg",""); show("adminView"); };
 
 async function catInsert(btn, table, row, after){
@@ -357,6 +379,56 @@ $("addLevelBtn").onclick = () => {
   if(!did){ say("catMsg","catPick","err"); return; }
   catInsert($("addLevelBtn"), "academic_levels", { department_id:Number(did), level_number:nextLevelFor(did) });
 };
+
+// ---- Edit / delete ----
+let armed = null, armTimer = null;
+function disarm(){ armed = null; clearTimeout(armTimer); $("delCollegeBtn").textContent = T[lang].del; $("delDeptBtn").textContent = T[lang].del; }
+function refreshManage(){
+  disarm();
+  fill($("mCollege"), LISTS.colleges, nm, false);
+  const c = LISTS.colleges.find(x => String(x.id)===$("mCollege").value);
+  $("mcName").value = c ? (c.name_ar||"") : ""; $("mcNameEn").value = c ? (c.name_en||"") : "";
+  $("saveCollegeBtn").disabled = $("delCollegeBtn").disabled = !c;
+  fill($("mDept"), LISTS.departments.filter(d => c && String(d.college_id)===String(c.id)), nm, false);
+  fillDeptFields();
+}
+function fillDeptFields(){
+  disarm();
+  const d = LISTS.departments.find(x => String(x.id)===$("mDept").value);
+  $("mdName").value = d ? (d.name_ar||"") : ""; $("mdNameEn").value = d ? (d.name_en||"") : "";
+  $("saveDeptBtn").disabled = $("delDeptBtn").disabled = !d;
+}
+$("mCollege").onchange = refreshManage;
+$("mDept").onchange = fillDeptFields;
+
+async function catUpdate(btn, table, id, patch, okKey){
+  say("catMsg","");
+  btn.disabled = true;
+  try{
+    const { data, error } = await sb.from(table).update(patch).eq("id", id).select();
+    if(error){ say("catMsg","catFail","err"); $("catMsg").textContent += " ["+(error.code||"")+": "+error.message+"]"; }
+    else if(!data || !data.length){ say("catMsg","noRows","err"); }
+    else { await loadLists(); say("catMsg",okKey,"ok"); }
+  }catch(e){ say("catMsg","catFail","err"); $("catMsg").textContent += " ["+e.message+"]"; }
+  btn.disabled = false;
+  refreshManage();
+}
+function confirmThen(key, btn, run){
+  if(armed !== key){ disarm(); armed = key; btn.textContent = T[lang].delConfirm; armTimer = setTimeout(disarm, 5000); return; }
+  disarm(); run();
+}
+$("saveCollegeBtn").onclick = () => {
+  const id=$("mCollege").value, ar=$("mcName").value.trim(), en=$("mcNameEn").value.trim();
+  if(!ar){ say("catMsg","catFill","err"); return; }
+  catUpdate($("saveCollegeBtn"), "colleges", id, { name_ar:ar, name_en:en||null }, "saveOk");
+};
+$("saveDeptBtn").onclick = () => {
+  const id=$("mDept").value, ar=$("mdName").value.trim(), en=$("mdNameEn").value.trim();
+  if(!ar){ say("catMsg","catFill","err"); return; }
+  catUpdate($("saveDeptBtn"), "departments", id, { name_ar:ar, name_en:en||null }, "saveOk");
+};
+$("delCollegeBtn").onclick = () => confirmThen("c", $("delCollegeBtn"), () => catUpdate($("delCollegeBtn"), "colleges", $("mCollege").value, { is_active:false }, "delOk"));
+$("delDeptBtn").onclick = () => confirmThen("d", $("delDeptBtn"), () => catUpdate($("delDeptBtn"), "departments", $("mDept").value, { is_active:false }, "delOk"));
 
 $("outBtn2").onclick = async () => { await sb.auth.signOut(); currentRole=null; show("loginView"); };
 
