@@ -48,17 +48,51 @@ h2{font-size:17px;margin:28px 0 0;padding-top:20px;border-top:1px solid var(--li
 .mbar.edit button{flex:1;margin-top:0;min-height:44px}
 .ico{min-height:44px;min-width:44px;font:inherit;background:none;border:1px solid var(--line);border-radius:12px;cursor:pointer;color:var(--text);padding:0 10px}
 .ico.armed{background:var(--bad);border-color:var(--bad);color:#fff!important;font-weight:700}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
-.tabs button{min-height:44px;font:inherit;font-size:14px;font-weight:600;background:none;color:var(--text);border:1px solid var(--line);border-radius:12px;cursor:pointer}
-.tabs button[aria-current="page"]{border-color:var(--accent);border-width:2px;font-weight:800}
-.item{display:block;width:100%;text-align:start;font:inherit;color:var(--text);background:none;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;overflow-wrap:anywhere}
-button.item{cursor:pointer}
+body.stu{padding:0;--navy:#0B2A5B}
+body.stu main{padding:0;max-width:480px}
+body.stu .top{display:none}
+#stuView{padding:0;border:0;border-radius:0;background:none;min-height:100vh;min-height:100dvh;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.hdr{background:#0B2A5B;color:#fff;display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 34px;border-radius:0 0 26px 26px}
+.hdr .logo{width:44px;height:44px;flex:none}
+.hdr .name{flex:1;min-width:0;font-weight:800;font-size:24px;line-height:1.1}
+.hdr .name small{display:block;font-size:13px;font-weight:600;opacity:.8}
+.hdr h1{flex:1;text-align:center;margin:0;font-size:20px}
+.hbtn{position:relative;width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;background:none;border:0;color:#fff;cursor:pointer;border-radius:12px;padding:0}
+.hbtn svg,.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[dir="ltr"] #backBtn svg{transform:scaleX(-1)}
+.badge{position:absolute;top:2px;inset-inline-end:0;min-width:18px;height:18px;border-radius:9px;background:#DC2626;color:#fff;font-size:11px;font-weight:700;line-height:18px;padding:0 4px}
+.body{padding:0 16px;margin-top:-18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px;box-shadow:0 4px 14px rgba(11,42,91,.07)}
+.row{display:flex;align-items:center;gap:14px;width:100%;text-align:start;font:inherit;color:var(--text);overflow-wrap:anywhere}
+button.row,button.item{cursor:pointer}
+.grow{flex:1;min-width:0}.grow b{display:block;font-size:16px}.grow small{display:block;color:var(--muted);font-size:14px}
+.chev{font-size:28px;line-height:1;flex:none}
+[dir="ltr"] .chev{transform:scaleX(-1)}
+.avatar{width:68px;height:68px;flex:none;border-radius:50%;background:#DBEAFE;color:#0B2A5B;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800}
+.ring{flex:none;position:relative;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}
+.ring::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--card)}
+.ring span{position:relative;font-weight:800;font-size:19px}
+.ring.big{width:112px;height:112px}.ring.big::before{inset:10px}.ring.big span{font-size:27px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.tile{border-radius:16px;text-align:center;padding:10px 4px;background:var(--card);border:1px solid var(--line)}
+.tile i{display:block;font-style:normal;font-size:20px;font-weight:800;color:var(--c)}
+.tile b{display:block;font-size:22px}.tile small{font-size:13px}
+.pill{flex:none;font-weight:800;border-radius:999px;padding:4px 14px;border:2px solid var(--c)}
+.sec{font-size:17px;font-weight:800;margin:20px 0 0}
+.item{display:block;width:100%;text-align:start;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px;overflow-wrap:anywhere}
 .item b{display:block}.item small{display:block;color:var(--muted);font-size:13px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.stats .item{margin:0;text-align:center}.stats b{font-size:24px}
-.avatar{width:64px;height:64px;border-radius:50%;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;margin-bottom:10px}
-.st-present{color:var(--good)}.st-late{color:#B45309}.st-absent{color:var(--bad)}
-@media (prefers-color-scheme:dark){.st-present{color:#86EFAC}.st-late{color:#FCD34D}.st-absent{color:#FCA5A5}}
+.st-present{color:var(--good)!important}.st-late{color:#B45309!important}.st-absent{color:var(--bad)!important}
+@media (prefers-color-scheme:dark){.st-present{color:#86EFAC!important}.st-late{color:#FCD34D!important}.st-absent{color:#FCA5A5!important}}
+.camwrap{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:3/4;max-height:60vh;width:100%}
+.camwrap video{width:100%;height:100%;object-fit:cover;display:block}
+.frame{position:absolute;left:50%;top:50%;width:66%;aspect-ratio:1;transform:translate(-50%,-50%);--w:linear-gradient(#fff,#fff);background:var(--w) 0 0/40px 5px,var(--w) 0 0/5px 40px,var(--w) 100% 0/40px 5px,var(--w) 100% 0/5px 40px,var(--w) 0 100%/40px 5px,var(--w) 0 100%/5px 40px,var(--w) 100% 100%/40px 5px,var(--w) 100% 100%/5px 40px;background-repeat:no-repeat}
+.frame::after{content:"";position:absolute;left:-12%;right:-12%;height:3px;top:50%;background:#38BDF8;box-shadow:0 0 12px #38BDF8;animation:sweep 2s ease-in-out infinite alternate}
+@keyframes sweep{from{top:8%}to{top:92%}}
+@media (prefers-reduced-motion:reduce){.frame::after{animation:none}}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}
+.nav button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-height:52px;background:none;border:0;font:inherit;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;padding:0}
+.nav button[aria-current="page"]{color:var(--primary);font-weight:800}
+.nav .fab span.c{width:60px;height:60px;margin-top:-30px;border-radius:50%;background:#0B2A5B;color:#fff;border:4px solid var(--card);display:flex;align-items:center;justify-content:center}
 .hidden{display:none}
 </style>
 </head>
@@ -232,24 +266,25 @@ button.item{cursor:pointer}
   </section>
 
   <section class="card hidden" id="stuView">
-    <nav class="tabs" id="stuTabs">
-      <button type="button" data-tab="home" data-t="tabHome"></button>
-      <button type="button" data-tab="courses" data-t="tabCourses"></button>
-      <button type="button" data-tab="scan" data-t="tabScan"></button>
-      <button type="button" data-tab="log" data-t="tabLog"></button>
-      <button type="button" data-tab="notes" id="notesTab"></button>
-      <button type="button" data-tab="me" data-t="tabMe"></button>
-    </nav>
+    <header class="hdr">
+      <button class="hbtn hidden" id="backBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <svg class="logo" id="hdrLogo" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 4L1 9l11 5 11-5z"/><path d="M6 13v4c3 3 9 3 12 0v-4l-6 3z"/></svg>
+      <div class="name" id="hdrBrand" dir="ltr">UniCheck<small>SUST</small></div>
+      <h1 id="hdrTitle" class="hidden"></h1>
+      <button class="hbtn" id="notesTab" type="button" data-tab="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V10a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg><span class="badge hidden" id="badge"></span></button>
+    </header>
+    <div class="body">
     <div class="msg err" id="stuErr" role="alert"></div>
     <div id="tab-home"></div>
     <div id="tab-courses" class="hidden"></div>
-    <div id="tab-scan" class="hidden">
-      <h1 data-t="stuTitle"></h1>
-      <p class="sub" data-t="stuSub"></p>
-      <video id="cam" class="hidden" playsinline muted style="width:100%;border-radius:14px;background:#000"></video>
+    <div id="tab-course" class="hidden"></div>
+    <div id="tab-scan" class="hidden" style="padding-top:30px">
+      <div class="camwrap hidden" id="camWrap"><video id="cam" playsinline muted></video><div class="frame"></div></div>
+      <p class="sub" data-t="stuSub" style="text-align:center;margin-top:16px"></p>
       <div class="msg" id="stuMsg" role="alert" style="font-size:18px;font-weight:700;text-align:center"></div>
       <button class="main" id="scanBtn" type="button" data-t="scanBtn"></button>
       <button class="lang hidden" id="stopBtn" type="button" style="margin-top:10px;width:100%" data-t="cancel"></button>
+      <div class="box" style="text-align:center;font-weight:700" data-t="autoNote"></div>
     </div>
     <div id="tab-log" class="hidden"></div>
     <div id="tab-notes" class="hidden"></div>
@@ -265,6 +300,14 @@ button.item{cursor:pointer}
       <button class="lang" id="meLang" type="button" style="margin-top:10px;width:100%"></button>
       <button class="lang" id="stuOut" type="button" style="margin-top:10px;width:100%" data-t="logout"></button>
     </div>
+    </div>
+    <nav class="nav" id="stuTabs">
+      <button type="button" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span data-t="tabHome"></span></button>
+      <button type="button" data-tab="courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14"/></svg><span data-t="tabCourses"></span></button>
+      <button type="button" data-tab="scan" class="fab"><span class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M7 12h10"/></svg></span><span data-t="tabScan"></span></button>
+      <button type="button" data-tab="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 3"/></svg><span data-t="tabLog"></span></button>
+      <button type="button" data-tab="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c0-5 16-5 16 0"/></svg><span data-t="tabMe"></span></button>
+    </nav>
   </section>
 
   <section class="card hidden" id="doneView">
@@ -291,7 +334,7 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const T = {
   ar:{loginTitle:"تسجيل الدخول",loginSub:"ادخل للوصول إلى محاضراتك وحضورك.",idLabel:"الرقم الجامعي أو البريد الإلكتروني",idHint:"الطالب يدخل برقمه الجامعي، والدكتور ببريده.",pwLabel:"كلمة المرور",loginBtn:"دخول",
     chgTitle:"غيّر كلمة المرور",chgSub:"كلمة مرورك مؤقتة. اختر كلمة مرور جديدة للمتابعة.",newPw:"كلمة المرور الجديدة",newPw2:"أعد كتابة كلمة المرور",chgBtn:"حفظ كلمة المرور",
-    doneTitle:"تم تسجيل الدخول",forgot:"نسيت كلمة المرور؟",forgotInfo:"راجع إدارة الكلية لإصدار كلمة مرور مؤقتة جديدة.",tabHome:"الرئيسية",tabCourses:"موادي",tabScan:"مسح QR",tabLog:"السجل",tabNotes:"الإشعارات",tabMe:"حسابي",uniNo:"الرقم الجامعي",major:"التخصص",rate:"نسبة الحضور",nLec:"المحاضرات",nAtt:"الحضور",nAbs:"الغياب",nLate:"منها متأخر",doctorL:"الدكتور",stPresent:"حاضر",stLate:"متأخر",stAbsent:"غائب",noEnrolled:"لا توجد مواد مسجّلة لك بعد.",noLog:"لا يوجد سجل حضور بعد.",noNotes:"لا توجد إشعارات.",lecStart:"بدأت المحاضرة",recAt:"وقت التسجيل",roomL:"القاعة",nConfirm:"تم تأكيد حضورك",nAbsence:"تنبيه: ارتفاع نسبة الغياب",absPct:"نسبة غيابك: ",nOther:"إشعار",newMark:"جديد",loading:"جارٍ التحميل…",loadFail:"تعذّر تحميل بعض البيانات.",stuTitle:"تسجيل الحضور",stuSub:"افتح الكاميرا ووجّهها إلى الرمز المعروض في القاعة.",scanBtn:"امسح رمز الحضور",scanning:"وجّه الكاميرا إلى الرمز…",sending:"جارٍ تسجيل الحضور…",
+    doneTitle:"تم تسجيل الدخول",forgot:"نسيت كلمة المرور؟",hello:"مرحباً ",thisTerm:"مواد هذا الفصل",scanHome:"مسح QR للحضور",autoNote:"سيتم تسجيل حضورك تلقائياً",gExc:"ممتاز",gGood:"جيد",gWarn:"انتبه لغيابك",lecW:"محاضرة",absW:"غياب",lateW:"متأخر",termCount:"المواد المسجلة هذا الفصل: ",forgotInfo:"راجع إدارة الكلية لإصدار كلمة مرور مؤقتة جديدة.",tabHome:"الرئيسية",tabCourses:"موادي",tabScan:"مسح QR",tabLog:"السجل",tabNotes:"الإشعارات",tabMe:"حسابي",uniNo:"الرقم الجامعي",major:"التخصص",rate:"نسبة الحضور",nLec:"المحاضرات",nAtt:"الحضور",nAbs:"الغياب",nLate:"منها متأخر",doctorL:"الدكتور",stPresent:"حاضر",stLate:"متأخر",stAbsent:"غائب",noEnrolled:"لا توجد مواد مسجّلة لك بعد.",noLog:"لا يوجد سجل حضور بعد.",noNotes:"لا توجد إشعارات.",lecStart:"بدأت المحاضرة",recAt:"وقت التسجيل",roomL:"القاعة",nConfirm:"تم تأكيد حضورك",nAbsence:"تنبيه: ارتفاع نسبة الغياب",absPct:"نسبة غيابك: ",nOther:"إشعار",newMark:"جديد",loading:"جارٍ التحميل…",loadFail:"تعذّر تحميل بعض البيانات.",stuTitle:"تسجيل الحضور",stuSub:"افتح الكاميرا ووجّهها إلى الرمز المعروض في القاعة.",scanBtn:"امسح رمز الحضور",scanning:"وجّه الكاميرا إلى الرمز…",sending:"جارٍ تسجيل الحضور…",
     rPresent:"✓ تم تسجيل حضورك بنجاح",rLate:"✓ تم تسجيلك متأخراً",rAlready:"تم تسجيل حضورك مسبقاً في هذه المحاضرة",rAlreadyLate:"تم تسجيل حضورك مسبقاً في هذه المحاضرة (متأخر)",rINVALID_CODE:"رمز غير صالح. امسح الرمز المعروض الآن.",rEXPIRED_CODE:"انتهت صلاحية الرمز. امسح الرمز الجديد.",rNOT_ENROLLED:"أنت غير مسجّل في هذه المادة. راجع الإدارة.",rLECTURE_CLOSED:"انتهت هذه المحاضرة.",rMARKED_ABSENT:"سجّلك الدكتور غائباً. راجعه.",rFORBIDDEN:"هذا الحساب لا يمكنه تسجيل الحضور.",rFail:"تعذّر تسجيل الحضور. تحقق من الاتصال وحاول مرة أخرى.",camDenied:"لم يُسمح باستخدام الكاميرا. اسمح بها من إعدادات المتصفح ثم حاول مرة أخرى.",camFail:"تعذّر فتح الكاميرا.",scanLib:"تعذّر تحميل قارئ الرمز. تحقق من الاتصال ثم أعد فتح التطبيق.",logout:"تسجيل الخروج",
     fillAll:"اكتب بيانات الدخول كاملة.",badLogin:"بيانات الدخول غير صحيحة.",inactive:"هذا الحساب معطّل. تواصل مع الإدارة.",
     noStudent:"دخول الطلاب بالرقم الجامعي لم يُفعَّل بعد. استخدم البريد الإلكتروني حالياً.",
@@ -303,7 +346,7 @@ const T = {
     manageTitle:"تعديل أو حذف",opsBtn:"الفصول والقاعات والمواد",opsTitle:"الفصول والقاعات والمواد",semTitle:"الفصل الدراسي",semYear:"السنة الدراسية",semTerm:"رقم الفصل",roomTitle:"القاعات",roomName:"اسم القاعة",courseTitle:"المواد",cSemL:"الفصل الدراسي",cDocL:"الدكتور",cCodeL:"رمز المادة",cCreditL:"الساعات المعتمدة (اختياري)",termWord:"الفصل ",curBadge:"✓ الحالي",setCur:"اجعله الحالي",courseFill:"أكمل: القسم والمستوى والفصل والدكتور والرمز والاسم.",semFill:"اكتب السنة الدراسية.",schTitle:"جدول المحاضرات",schCourse:"المادة",schDay:"اليوم",schStart:"وقت البداية",schEnd:"وقت النهاية",schRoom:"القاعة",schFill:"اختر المادة وحدد وقتي البداية والنهاية.",docTitle:"محاضراتي",lateMin:"يُعدّ الطالب متأخراً بعد (دقيقة)",lateHint:"من يمسح الرمز بعد هذه المدة من بدء المحاضرة يُسجَّل متأخراً.",startLec:"ابدأ المحاضرة",endLec:"إنهاء المحاضرة",endConfirm:"اضغط مرة أخرى لإنهاء المحاضرة",liveInfo:"الرمز يتجدد تلقائياً. اعرض الشاشة على الطلاب ليمسحوه.",presentLbl:"الحاضرون: ",noCourses:"لا توجد مواد مسندة إليك.",lecEnded:"تم إنهاء المحاضرة وتسجيل الغياب لمن لم يحضر.",startFail:"تعذّر بدء المحاضرة.",qrFail:"تعذّر إنشاء الرمز.",qrLib:"تعذّر تحميل مكتبة الرمز. تحقق من الاتصال ثم أعد فتح التطبيق.",schBad:"وقت النهاية يجب أن يكون بعد وقت البداية.",inUse:"لا يمكن الحذف لأنه مستخدم في سجلات أخرى (مثل مواد في هذا الفصل).",days:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],roomFill:"اختر الكلية واكتب اسم القاعة.",edit:"تعديل",cancel:"إلغاء",save:"حفظ التعديل",del:"حذف",delConfirm:"اضغط مرة أخرى للتأكيد",delHint:"الحذف يخفي العنصر من القوائم ولا يمسح الحسابات والسجلات المرتبطة به.",saveOk:"تم الحفظ.",delOk:"تم الحذف.",noRows:"لم يتغيّر شيء. قد لا تملك الصلاحية.",catBtn:"الكليات والأقسام والمستويات",catTitle:"الكليات والأقسام والمستويات",addCollege:"إضافة كلية",addDept:"إضافة قسم",addLevel:"إضافة مستوى",nameAr:"الاسم بالعربية",nameEn:"الاسم بالإنجليزية (اختياري)",add:"إضافة",back:"رجوع",lvlNext:"المستوى التالي: ",lvlAddBtn:"إضافة المستوى ",catFill:"اكتب الاسم بالعربية.",catPick:"اختر الكلية والقسم.",catOk:"تمت الإضافة.",catFail:"تعذّرت الإضافة.",admFill:"أكمل كل الحقول.",admOk:"تم إنشاء الحساب. انسخ كلمة المرور المؤقتة من الأسفل وسلّمها له.",admFail:"تعذّر إنشاء الحساب."},
   en:{loginTitle:"Sign in",loginSub:"Sign in to see your lectures and attendance.",idLabel:"Student ID or email",idHint:"Students use their university ID. Doctors use their email.",pwLabel:"Password",loginBtn:"Sign in",
     chgTitle:"Change your password",chgSub:"Your password is temporary. Choose a new one to continue.",newPw:"New password",newPw2:"Repeat the password",chgBtn:"Save password",
-    doneTitle:"You're signed in",forgot:"Forgot your password?",forgotInfo:"Ask the college administration for a new temporary password.",tabHome:"Home",tabCourses:"My courses",tabScan:"Scan QR",tabLog:"History",tabNotes:"Notifications",tabMe:"Profile",uniNo:"Student ID",major:"Major",rate:"Attendance rate",nLec:"Lectures",nAtt:"Attended",nAbs:"Absent",nLate:"Of which late",doctorL:"Doctor",stPresent:"Present",stLate:"Late",stAbsent:"Absent",noEnrolled:"You have no enrolled courses yet.",noLog:"No attendance records yet.",noNotes:"No notifications.",lecStart:"Lecture started",recAt:"Recorded at",roomL:"Room",nConfirm:"Your attendance was confirmed",nAbsence:"Warning: high absence",absPct:"Your absence rate: ",nOther:"Notification",newMark:"New",loading:"Loading…",loadFail:"Couldn't load some data.",stuTitle:"Record attendance",stuSub:"Open the camera and point it at the code shown in the room.",scanBtn:"Scan attendance code",scanning:"Point the camera at the code…",sending:"Recording your attendance…",
+    doneTitle:"You're signed in",forgot:"Forgot your password?",hello:"Hello, ",thisTerm:"This semester's courses",scanHome:"Scan QR to attend",autoNote:"Your attendance is recorded automatically",gExc:"Excellent",gGood:"Good",gWarn:"Watch your absences",lecW:"Lectures",absW:"Absent",lateW:"Late",termCount:"Courses this semester: ",forgotInfo:"Ask the college administration for a new temporary password.",tabHome:"Home",tabCourses:"My courses",tabScan:"Scan QR",tabLog:"History",tabNotes:"Notifications",tabMe:"Profile",uniNo:"Student ID",major:"Major",rate:"Attendance rate",nLec:"Lectures",nAtt:"Attended",nAbs:"Absent",nLate:"Of which late",doctorL:"Doctor",stPresent:"Present",stLate:"Late",stAbsent:"Absent",noEnrolled:"You have no enrolled courses yet.",noLog:"No attendance records yet.",noNotes:"No notifications.",lecStart:"Lecture started",recAt:"Recorded at",roomL:"Room",nConfirm:"Your attendance was confirmed",nAbsence:"Warning: high absence",absPct:"Your absence rate: ",nOther:"Notification",newMark:"New",loading:"Loading…",loadFail:"Couldn't load some data.",stuTitle:"Record attendance",stuSub:"Open the camera and point it at the code shown in the room.",scanBtn:"Scan attendance code",scanning:"Point the camera at the code…",sending:"Recording your attendance…",
     rPresent:"✓ You're marked present",rLate:"✓ You're marked late",rAlready:"Your attendance is already recorded",rAlreadyLate:"Already recorded (late)",rINVALID_CODE:"Invalid code. Scan the code shown now.",rEXPIRED_CODE:"The code expired. Scan the new one.",rNOT_ENROLLED:"You're not enrolled in this course. Contact the administration.",rLECTURE_CLOSED:"This lecture has ended.",rMARKED_ABSENT:"The doctor marked you absent. Talk to them.",rFORBIDDEN:"This account can't record attendance.",rFail:"Couldn't record attendance. Check the connection and try again.",camDenied:"Camera access was blocked. Allow it in the browser settings, then try again.",camFail:"Couldn't open the camera.",scanLib:"Couldn't load the code reader. Check the connection and reopen the app.",logout:"Sign out",
     fillAll:"Enter your sign-in details.",badLogin:"Incorrect sign-in details.",inactive:"This account is disabled. Contact the administration.",
     noStudent:"Student ID sign-in isn't enabled yet. Use your email for now.",
@@ -333,7 +376,7 @@ function applyLang(){
 }
 $("langBtn").onclick = () => { lang = lang==="ar" ? "en" : "ar"; try{localStorage.setItem("lang",lang)}catch(e){} applyLang(); if(currentUid) sb.rpc("set_my_language", { p_lang:lang }).then(()=>{}, ()=>{}); };
 
-function show(view){ ["loginView","changeView","doneView","adminView","catView","opsView","docView","stuView"].forEach(v => $(v).classList.toggle("hidden", v!==view)); }
+function show(view){ document.body.classList.toggle("stu", view==="stuView"); ["loginView","changeView","doneView","adminView","catView","opsView","docView","stuView"].forEach(v => $(v).classList.toggle("hidden", v!==view)); }
 function say(id, key, kind){ const el=$(id); el.className="msg "+(kind||""); el.textContent = key ? T[lang][key] : ""; }
 
 // ---- Flow ----
@@ -812,13 +855,13 @@ let camStream = null, scanRun = 0, stuState = { key:"", kind:"" };
 function stuSay(key, kind){ stuState = { key:key, kind:kind||"" }; renderStudent(); }
 function renderStudent(){ say("stuMsg", stuState.key, stuState.kind); renderStuData(); }
 
-let ME = null, STU = null, stuTab = "home", stuLoad = 0, openLog = null;
-function resetStudent(){ stuLoad++; ME = STU = null; openLog = null; stuState = { key:"", kind:"" }; $("stuErr").textContent = ""; $("meMsg").textContent = ""; $("mp").value = $("mp2").value = ""; renderStudent(); }
+let ME = null, STU = null, stuTab = "home", stuLoad = 0, openLog = null, openCourse = null;
+function resetStudent(){ stuLoad++; ME = STU = null; openLog = openCourse = null; stuState = { key:"", kind:"" }; $("stuErr").textContent = ""; $("meMsg").textContent = ""; $("mp").value = $("mp2").value = ""; renderStudent(); }
 function openTab(t){
   if(t !== "scan" && stuTab === "scan"){ stopScan(); stuSay(""); }
   stuTab = t;
-  ["home","courses","scan","log","notes","me"].forEach(k => $("tab-"+k).classList.toggle("hidden", k!==t));
-  document.querySelectorAll("#stuTabs button").forEach(b => b.dataset.tab===t ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
+  ["home","courses","course","scan","log","notes","me"].forEach(k => $("tab-"+k).classList.toggle("hidden", k!==t));
+  document.querySelectorAll("#stuTabs button").forEach(b => b.dataset.tab===(t==="course" ? "courses" : t) ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
   renderStuData();
   if(t !== "scan") loadStudent();
 }
@@ -827,7 +870,7 @@ async function loadStudent(){
   const r = await Promise.all([
     sb.from("students").select("university_number,department_id,level_id").eq("user_id",uid).maybeSingle(),
     sb.from("course_enrollments").select("course_id").eq("student_id",uid).eq("status","active"),
-    sb.from("courses").select("id,code,name_ar,name_en,doctor_id"),
+    sb.from("courses").select("id,code,name_ar,name_en,doctor_id,semester_id"),
     sb.from("attendance").select("id,lecture_id,status,recorded_at").eq("student_id",uid).order("recorded_at",{ascending:false}),
     sb.from("lectures").select("id,course_id,classroom_id,started_at"),
     sb.from("notifications").select("id,type,params,read_at,created_at").eq("user_id",uid).order("created_at",{ascending:false}).limit(50),
@@ -835,11 +878,12 @@ async function loadStudent(){
     sb.from("classrooms").select("id,name"),
     sb.from("departments").select("id,college_id,name_ar,name_en"),
     sb.from("colleges").select("id,name_ar,name_en"),
-    sb.from("academic_levels").select("id,level_number")
+    sb.from("academic_levels").select("id,level_number"),
+    sb.from("academic_semesters").select("id").eq("is_current",true)
   ]);
   if(run !== stuLoad) return;
   const d = i => r[i].data || [];
-  STU = { info:r[0].data, enrolled:d(1).map(x => x.course_id), courses:d(2), att:d(3), lectures:d(4), notes:d(5), doctors:d(6), rooms:d(7), depts:d(8), colleges:d(9), levels:d(10), failed:r.map(x => !!x.error) };
+  STU = { info:r[0].data, enrolled:d(1).map(x => x.course_id), courses:d(2), att:d(3), lectures:d(4), notes:d(5), doctors:d(6), rooms:d(7), depts:d(8), colleges:d(9), levels:d(10), term:d(11).map(x => x.id), failed:r.map(x => !!x.error) };
   const bad = r.find(x => x.error);
   $("stuErr").textContent = bad ? T[lang].loadFail+" ["+bad.error.message+"]" : "";
   renderStuData();
@@ -850,7 +894,7 @@ async function markRead(){
   if(!ids.length) return;
   const notes = STU.notes;
   const { error } = await sb.rpc("mark_notifications_read", { p_ids:ids });
-  if(!error){ notes.forEach(n => { if(ids.includes(n.id)) n.read_at = n.read_at || new Date().toISOString(); }); $("notesTab").textContent = T[lang].tabNotes; }
+  if(!error){ notes.forEach(n => { if(ids.includes(n.id)) n.read_at = n.read_at || new Date().toISOString(); }); $("badge").classList.add("hidden"); }
 }
 const loc = () => lang==="ar" ? "ar-u-nu-latn" : "en-GB";
 const day = v => v ? new Date(v).toLocaleDateString(loc(), { weekday:"short", year:"numeric", month:"short", day:"numeric" }) : "—";
@@ -866,52 +910,94 @@ const lecOf = a => STU.lectures.find(l => l.id===a.lecture_id) || {};
 const courseOf = id => STU.courses.find(c => c.id===id);
 const courseName = id => { const c = courseOf(id); return c ? nm(c) : "—"; };
 function line(title, ...subs){ const e = mk("div","item"); e.append(mk("b",null,title)); subs.forEach(x => e.append(mk("small",null,x))); return e; }
-function stats(t, unknown){
-  const g = mk("div","stats");
-  [["rate",t.rate],["nLec",t.total],["nAtt",t.att],["nAbs",t.abs]].forEach(([k,v]) => { const e = mk("div","item"); e.append(mk("b",null,unknown ? "—" : String(v)), mk("small",null,T[lang][k])); g.append(e); });
-  return g;
-}
-function identity(){
-  const i = STU.info || {}, dep = STU.depts.find(x => x.id===i.department_id), col = dep && STU.colleges.find(x => x.id===dep.college_id), lv = STU.levels.find(x => x.id===i.level_id);
-  const box = mk("div");
-  box.append(mk("div","avatar",(ME.full_name||"?").trim().charAt(0)), mk("h1",null,ME.full_name||""));
-  box.append(line(T[lang].uniNo+": "+(i.university_number||"—"), T[lang].admCollege+": "+(col?nm(col):"—"), T[lang].major+": "+(dep?nm(dep):"—"), T[lang].admLevel+": "+(lv?lv.level_number:"—")));
+const tone = r => r===null ? "var(--line)" : r>=90 ? "#16A34A" : r>=75 ? "#2563EB" : "#EA8A1F";
+const pct = n => n.total ? Math.round(n.att*100/n.total) : null;
+function ring(r, big){ const e = mk("div","ring"+(big?" big":"")); e.style.setProperty("--p", r===null?0:r); e.style.setProperty("--c", tone(r)); e.append(mk("span",null,r===null?"—":r+"%")); return e; }
+function text(title, ...subs){ const e = mk("div","grow"); e.append(mk("b",null,title)); subs.forEach(x => e.append(mk("small",null,x))); return e; }
+function profile(greet){
+  const t = T[lang], i = STU.info || {}, dep = STU.depts.find(x => x.id===i.department_id), col = dep && STU.colleges.find(x => x.id===dep.college_id), lv = STU.levels.find(x => x.id===i.level_id);
+  const box = mk("div","box row");
+  box.append(mk("div","avatar",(ME.full_name||"?").trim().charAt(0)), text((greet?t.hello:"")+(ME.full_name||""), col?nm(col):"—", (dep?nm(dep):"—")+" • "+t.admLevel+" "+(lv?lv.level_number:"—"), t.uniNo+": "+(i.university_number||"—")));
   return box;
+}
+function courseCard(id, rows, big){
+  const c = courseOf(id), doc = STU.doctors.find(x => x.id===c.doctor_id), r = broke(3,4) ? null : pct(tally(rows.filter(a => lecOf(a).course_id===id)));
+  const e = mk("button","box row"); e.type = "button";
+  const info = text(nm(c), doc?doc.full_name:"—"), chev = mk("span","chev","‹"); chev.setAttribute("aria-hidden","true");
+  if(big) e.append(ring(r), info, chev);
+  else { const p = mk("span","pill",r===null?"—":r+"%"); p.style.setProperty("--c",tone(r)); e.append(info, p, chev); }
+  e.onclick = () => { openCourse = id; openLog = null; openTab("course"); window.scrollTo(0,0); };
+  return e;
+}
+function logRow(a){
+  const t = T[lang], l = lecOf(a), stName = { present:t.stPresent, late:t.stLate, absent:t.stAbsent };
+  const when = l.started_at || a.recorded_at, open = openLog===a.id;
+  const e = mk("button","item"); e.type = "button"; e.setAttribute("aria-expanded", String(open));
+  e.append(mk("b",null,courseName(l.course_id)), mk("small",null,day(when)+" · "+clock(when)), mk("small","st-"+a.status,stName[a.status]||a.status));
+  if(open){
+    const c = courseOf(l.course_id), doc = c && STU.doctors.find(x => x.id===c.doctor_id), room = STU.rooms.find(x => x.id===l.classroom_id);
+    [t.doctorL+": "+(doc?doc.full_name:"—"), t.roomL+": "+(room?room.name:"—"), t.lecStart+": "+clock(l.started_at), t.recAt+": "+(a.status==="absent"?"—":clock(a.recorded_at))].forEach(x => e.append(mk("small",null,x)));
+  }
+  e.onclick = () => { openLog = open ? null : a.id; renderStuData(); };
+  return e;
+}
+const byDate = rows => rows.slice().sort((x,y) => new Date(lecOf(y).started_at||y.recorded_at) - new Date(lecOf(x).started_at||x.recorded_at));
+function renderHeader(){
+  const t = T[lang], home = stuTab==="home";
+  const titles = { courses:t.tabCourses, scan:t.tabScan, log:t.tabLog, notes:t.tabNotes, me:t.tabMe };
+  const c = STU && courseOf(openCourse);
+  $("hdrTitle").textContent = stuTab==="course" ? (c ? nm(c) : "") : (titles[stuTab]||"");
+  $("hdrTitle").classList.toggle("hidden", home);
+  ["hdrLogo","hdrBrand"].forEach(id => $(id).classList.toggle("hidden", !home));
+  $("backBtn").classList.toggle("hidden", home);
+  $("notesTab").style.visibility = stuTab==="notes" ? "hidden" : "";
+  $("backBtn").setAttribute("aria-label", t.back);
+  $("notesTab").setAttribute("aria-label", t.tabNotes);
 }
 function renderStuData(){
   const t = T[lang];
+  renderHeader();
   const unread = STU ? STU.notes.filter(n => !n.read_at).length : 0;
-  $("notesTab").textContent = t.tabNotes + (unread ? " ("+unread+")" : "");
+  $("badge").textContent = unread; $("badge").classList.toggle("hidden", !unread);
   $("meLang").textContent = t.lang;
-  ["tab-home","tab-courses","tab-log","tab-notes","meInfo"].forEach(id => $(id).textContent = "");
-  if(!STU || !ME){ ["tab-home","tab-courses","tab-log","tab-notes"].forEach(id => $(id).append(mk("div","hint",t.loading))); return; }
-  const mine = STU.att.filter(a => STU.enrolled.includes(lecOf(a).course_id));
-  $("tab-home").append(identity(), stats(tally(mine), broke(1,3,4)));
-  if(!broke(3)) $("tab-home").append(mk("div","hint",t.nLate+": "+tally(mine).late));
-  $("meInfo").append(identity());
+  const panes = ["tab-home","tab-courses","tab-course","tab-log","tab-notes"];
+  panes.concat("meInfo").forEach(id => $(id).textContent = "");
+  if(!STU || !ME){ panes.forEach(id => $(id).append(mk("div","box",t.loading))); return; }
+  // current semester only; if none is marked current, show every enrolled course
+  const ids = STU.enrolled.filter(id => { const c = courseOf(id); return c && (!STU.term.length || STU.term.includes(c.semester_id)); });
+  const mine = STU.att.filter(a => ids.includes(lecOf(a).course_id));
+  const all = tally(mine), unknown = broke(1,2,3,4,11), r = unknown ? null : pct(all);
+
+  const home = $("tab-home");
+  const big = mk("div","box row"), info = text(t.rate);
+  if(r!==null){ const g = mk("small",null,r>=90 ? "✓ "+t.gExc : r>=75 ? t.gGood : "! "+t.gWarn); g.style.cssText = "font-weight:800;color:"+tone(r); info.append(g); }
+  big.append(ring(r,true), info);
+  const tiles = mk("div","tiles");
+  [["✕",all.abs,t.absW,"#DC2626"],["◷",all.late,t.lateW,"#EA8A1F"],["▦",all.total,t.lecW,"#2563EB"]].forEach(([g,v,l,col]) => {
+    const e = mk("div","tile"); e.style.setProperty("--c",col); e.append(mk("i",null,g), mk("b",null,unknown?"—":String(v)), mk("small",null,l)); tiles.append(e); });
+  home.append(profile(true), big, tiles, mk("div","sec",t.thisTerm));
+  ids.forEach(id => home.append(courseCard(id, mine, false)));
+  if(!ids.length && !broke(1,2)) home.append(mk("div","box",t.noEnrolled));
+  const go = mk("button","main",t.scanHome); go.type = "button"; go.onclick = () => { openTab("scan"); startScan(); };
+  home.append(go);
+  $("meInfo").append(profile(false));
 
   const cl = $("tab-courses");
-  STU.enrolled.forEach(id => {
-    const c = courseOf(id); if(!c) return;
-    const doc = STU.doctors.find(x => x.id===c.doctor_id), n = tally(mine.filter(a => lecOf(a).course_id===id)), u = broke(3,4);
-    cl.append(line(c.code+" — "+nm(c), t.doctorL+": "+(doc?doc.full_name:"—"), t.nLec+": "+(u?"—":n.total)+" · "+t.nAtt+": "+(u?"—":n.att)+" · "+t.nAbs+": "+(u?"—":n.abs), t.rate+": "+(u?"—":n.rate)));
-  });
-  if(!cl.children.length && !broke(1,2)) cl.append(mk("div","hint",t.noEnrolled));
+  ids.forEach(id => cl.append(courseCard(id, mine, true)));
+  if(!ids.length && !broke(1,2)) cl.append(mk("div","box",t.noEnrolled));
+  else if(ids.length) cl.append(mk("div","box",t.termCount+ids.length));
+
+  if(courseOf(openCourse)){
+    const rows = mine.filter(a => lecOf(a).course_id===openCourse), n = tally(rows), cd = $("tab-course");
+    cd.append(courseCard(openCourse, mine, true));
+    cd.firstChild.onclick = null; cd.firstChild.querySelector(".chev").remove();
+    cd.append(mk("div","box",t.nLec+": "+n.total+" · "+t.nAtt+": "+n.att+" · "+t.nAbs+": "+n.abs+" · "+t.nLate+": "+n.late));
+    byDate(rows).forEach(a => cd.append(logRow(a)));
+  }
 
   const lg = $("tab-log");
-  const stName = { present:t.stPresent, late:t.stLate, absent:t.stAbsent };
-  STU.att.map(a => ({ a, l:lecOf(a) })).sort((x,y) => new Date(y.l.started_at||y.a.recorded_at) - new Date(x.l.started_at||x.a.recorded_at)).forEach(({ a, l }) => {
-    const when = l.started_at || a.recorded_at, open = openLog===a.id;
-    const e = mk("button","item"); e.type = "button"; e.setAttribute("aria-expanded", String(open));
-    e.append(mk("b",null,courseName(l.course_id)), mk("small",null,day(when)+" · "+clock(when)), mk("small","st-"+a.status,stName[a.status]||a.status));
-    if(open){
-      const c = courseOf(l.course_id), doc = c && STU.doctors.find(x => x.id===c.doctor_id), room = STU.rooms.find(x => x.id===l.classroom_id);
-      [t.doctorL+": "+(doc?doc.full_name:"—"), t.roomL+": "+(room?room.name:"—"), t.lecStart+": "+clock(l.started_at), t.recAt+": "+(a.status==="absent"?"—":clock(a.recorded_at))].forEach(x => e.append(mk("small",null,x)));
-    }
-    e.onclick = () => { openLog = open ? null : a.id; renderStuData(); };
-    lg.append(e);
-  });
-  if(!STU.att.length && !broke(3)) lg.append(mk("div","hint",t.noLog));
+  byDate(STU.att).forEach(a => lg.append(logRow(a)));
+  if(!STU.att.length && !broke(3)) lg.append(mk("div","box",t.noLog));
 
   const nt = $("tab-notes");
   STU.notes.forEach(n => {
@@ -919,9 +1005,10 @@ function renderStuData(){
     const title = n.type==="attendance_confirmed" ? t.nConfirm : n.type==="absence_warning" ? t.nAbsence : t.nOther+": "+n.type;
     nt.append(line(title+(n.read_at?"":" • "+t.newMark), p.course_id ? courseName(Number(p.course_id)) : "", ...(n.type==="absence_warning" && p.percent!=null ? [t.absPct+p.percent+"%"] : []), day(n.created_at)+" · "+clock(n.created_at)));
   });
-  if(!STU.notes.length && !broke(5)) nt.append(mk("div","hint",t.noNotes));
+  if(!STU.notes.length && !broke(5)) nt.append(mk("div","box",t.noNotes));
 }
-document.querySelectorAll("#stuTabs button").forEach(b => b.onclick = () => openTab(b.dataset.tab));
+document.querySelectorAll("#stuView [data-tab]").forEach(b => b.onclick = () => { openTab(b.dataset.tab); window.scrollTo(0,0); if(b.dataset.tab==="scan") startScan(); });
+$("backBtn").onclick = () => openTab(stuTab==="course" ? "courses" : "home");
 $("meLang").onclick = () => $("langBtn").onclick();
 $("forgotBtn").onclick = () => say("loginMsg","forgotInfo");
 $("meChgBtn").onclick = async () => {
@@ -943,7 +1030,7 @@ $("meChgBtn").onclick = async () => {
   $("meChgBtn").disabled = false;
 };
 function camButtons(on){
-  $("cam").classList.toggle("hidden", !on); $("stopBtn").classList.toggle("hidden", !on);
+  $("camWrap").classList.toggle("hidden", !on); $("stopBtn").classList.toggle("hidden", !on);
   $("scanBtn").classList.toggle("hidden", on);
 }
 function stopScan(){
