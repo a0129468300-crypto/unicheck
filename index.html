@@ -27,6 +27,7 @@ h1{font-size:22px;margin:0 0 6px;font-weight:700}
 p.sub{margin:0 0 20px;color:var(--muted);font-size:15px}
 label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
 input{width:100%;min-height:48px;font:inherit;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:14px;padding:0 14px}
+textarea{width:100%;min-height:96px;font:inherit;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:14px;padding:10px 14px;resize:vertical}
 select{width:100%;min-height:48px;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px}
 input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .hint{font-size:13px;color:var(--muted);margin-top:6px}
@@ -356,7 +357,7 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const T = {
   ar:{loginTitle:"تسجيل الدخول",loginSub:"ادخل للوصول إلى محاضراتك وحضورك.",idLabel:"الرقم الجامعي أو البريد الإلكتروني",idHint:"الطالب يدخل برقمه الجامعي، والدكتور ببريده.",pwLabel:"كلمة المرور",loginBtn:"دخول",
     chgTitle:"غيّر كلمة المرور",chgSub:"كلمة مرورك مؤقتة. اختر كلمة مرور جديدة للمتابعة.",newPw:"كلمة المرور الجديدة",newPw2:"أعد كتابة كلمة المرور",chgBtn:"حفظ كلمة المرور",
-    doneTitle:"تم تسجيل الدخول",totalStudents:"إجمالي الطلاب",coursesW:"المواد الدراسية",avgRate:"متوسط الحضور",weekRate:"نسبة الحضور هذا الأسبوع",noWeek:"لا توجد محاضرات منتهية هذا الأسبوع.",quick:"إحصائيات سريعة",presentToday:"حضور اليوم",absentToday:"غياب اليوم",noLecCourses:"مواد بلا محاضرات",lateDocs:"دكاترة لم يبدؤوا",tools:"أدوات الإدارة",manStudents:"إدارة الطلاب",manSched:"الجداول والمواد",manCat:"الكليات والأقسام",reports:"التقارير",statsW:"الإحصائيات",settings:"الإعدادات",attLog:"سجل الحضور",search:"ابحث بالاسم أو الرقم الجامعي",refine:"تظهر أول 100 نتيجة. استخدم البحث.",nothing:"لا توجد بيانات.",enrolledN:"الطلاب المسجلون: ",openNow:"جارية",presentW:"حاضرون",absentW:"غائبون",lastLec:"آخر محاضرة: ",startAtt:"بدء تسجيل الحضور",todayCourses:"مقرراتي اليوم",details:"التفاصيل",noToday:"لا توجد محاضرات في جدولك اليوم.",todayN:"محاضرات اليوم",warnPct:"نسبة الغياب التي يُرسل عندها التنبيه (٪)",autoHours:"إغلاق المحاضرة تلقائياً بعد (ساعة)",badNum:"أدخل أرقاماً صحيحة.",adminTitle:"مدير النظام",docOf:"أستاذ في قسم ",docTitleW:"أستاذ",forgot:"نسيت كلمة المرور؟",hello:"مرحباً ",thisTerm:"مواد هذا الفصل",scanHome:"مسح QR للحضور",autoNote:"سيتم تسجيل حضورك تلقائياً",gExc:"ممتاز",gGood:"جيد",gWarn:"انتبه لغيابك",lecW:"محاضرة",absW:"غياب",lateW:"متأخر",termCount:"المواد المسجلة هذا الفصل: ",forgotInfo:"راجع إدارة الكلية لإصدار كلمة مرور مؤقتة جديدة.",tabHome:"الرئيسية",tabCourses:"موادي",tabScan:"مسح QR",tabLog:"السجل",tabNotes:"الإشعارات",tabMe:"حسابي",uniNo:"الرقم الجامعي",major:"التخصص",rate:"نسبة الحضور",nLec:"المحاضرات",nAtt:"الحضور",nAbs:"الغياب",nLate:"منها متأخر",doctorL:"الدكتور",stPresent:"حاضر",stLate:"متأخر",stAbsent:"غائب",noEnrolled:"لا توجد مواد مسجّلة لك بعد.",noLog:"لا يوجد سجل حضور بعد.",noNotes:"لا توجد إشعارات.",lecStart:"بدأت المحاضرة",recAt:"وقت التسجيل",roomL:"القاعة",nConfirm:"تم تأكيد حضورك",nAbsence:"تنبيه: ارتفاع نسبة الغياب",absPct:"نسبة غيابك: ",nOther:"إشعار",newMark:"جديد",loading:"جارٍ التحميل…",loadFail:"تعذّر تحميل بعض البيانات.",stuTitle:"تسجيل الحضور",stuSub:"افتح الكاميرا ووجّهها إلى الرمز المعروض في القاعة.",scanBtn:"امسح رمز الحضور",scanning:"وجّه الكاميرا إلى الرمز…",sending:"جارٍ تسجيل الحضور…",
+    doneTitle:"تم تسجيل الدخول",totalStudents:"إجمالي الطلاب",coursesW:"المواد الدراسية",avgRate:"متوسط الحضور",weekRate:"نسبة الحضور هذا الأسبوع",noWeek:"لا توجد محاضرات منتهية هذا الأسبوع.",quick:"إحصائيات سريعة",presentToday:"حضور اليوم",absentToday:"غياب اليوم",noLecCourses:"مواد بلا محاضرات",lateDocs:"دكاترة لم يبدؤوا",tools:"أدوات الإدارة",manStudents:"إدارة الطلاب",manSched:"الجداول والمواد",manCat:"الكليات والأقسام",reports:"التقارير",statsW:"الإحصائيات",settings:"الإعدادات",attLog:"سجل الحضور",search:"ابحث بالاسم أو الرقم الجامعي",refine:"تظهر أول 100 نتيجة. استخدم البحث.",nothing:"لا توجد بيانات.",enrolledN:"الطلاب المسجلون: ",openNow:"جارية",presentW:"حاضرون",absentW:"غائبون",lastLec:"آخر محاضرة: ",startAtt:"بدء تسجيل الحضور",todayCourses:"مقرراتي اليوم",details:"التفاصيل",noToday:"لا توجد محاضرات في جدولك اليوم.",todayN:"محاضرات اليوم",warnPct:"نسبة الغياب التي يُرسل عندها التنبيه (٪)",autoHours:"إغلاق المحاضرة تلقائياً بعد (ساعة)",badNum:"أدخل أرقاماً صحيحة.",adminTitle:"مدير النظام",docOf:"أستاذ في قسم ",docTitleW:"أستاذ",announce:"إشعار بمحاضرة",dateL:"التاريخ",endOpt:"وقت النهاية (اختياري)",noteL:"ملاحظة للطلاب (اختياري)",sendBtn:"إرسال الإشعار",needTime:"حدد التاريخ ووقت البداية.",pastTime:"اختر وقتاً في المستقبل.",sendFail:"تعذّر إرسال الإشعار.",sentNone:"لا يوجد طلاب مسجلون في هذه المادة، فلم يُرسل شيء.",sentOk:"تم الإرسال. عدد الطلاب: ",nLecture:"إشعار بمحاضرة",noteW:"ملاحظة الدكتور",sentAt:"أُرسل: ",forgot:"نسيت كلمة المرور؟",hello:"مرحباً ",thisTerm:"مواد هذا الفصل",scanHome:"مسح QR للحضور",autoNote:"سيتم تسجيل حضورك تلقائياً",gExc:"ممتاز",gGood:"جيد",gWarn:"انتبه لغيابك",lecW:"محاضرة",absW:"غياب",lateW:"متأخر",termCount:"المواد المسجلة هذا الفصل: ",forgotInfo:"راجع إدارة الكلية لإصدار كلمة مرور مؤقتة جديدة.",tabHome:"الرئيسية",tabCourses:"موادي",tabScan:"مسح QR",tabLog:"السجل",tabNotes:"الإشعارات",tabMe:"حسابي",uniNo:"الرقم الجامعي",major:"التخصص",rate:"نسبة الحضور",nLec:"المحاضرات",nAtt:"الحضور",nAbs:"الغياب",nLate:"منها متأخر",doctorL:"الدكتور",stPresent:"حاضر",stLate:"متأخر",stAbsent:"غائب",noEnrolled:"لا توجد مواد مسجّلة لك بعد.",noLog:"لا يوجد سجل حضور بعد.",noNotes:"لا توجد إشعارات.",lecStart:"بدأت المحاضرة",recAt:"وقت التسجيل",roomL:"القاعة",nConfirm:"تم تأكيد حضورك",nAbsence:"تنبيه: ارتفاع نسبة الغياب",absPct:"نسبة غيابك: ",nOther:"إشعار",newMark:"جديد",loading:"جارٍ التحميل…",loadFail:"تعذّر تحميل بعض البيانات.",stuTitle:"تسجيل الحضور",stuSub:"افتح الكاميرا ووجّهها إلى الرمز المعروض في القاعة.",scanBtn:"امسح رمز الحضور",scanning:"وجّه الكاميرا إلى الرمز…",sending:"جارٍ تسجيل الحضور…",
     rPresent:"✓ تم تسجيل حضورك بنجاح",rLate:"✓ تم تسجيلك متأخراً",rAlready:"تم تسجيل حضورك مسبقاً في هذه المحاضرة",rAlreadyLate:"تم تسجيل حضورك مسبقاً في هذه المحاضرة (متأخر)",rINVALID_CODE:"رمز غير صالح. امسح الرمز المعروض الآن.",rEXPIRED_CODE:"انتهت صلاحية الرمز. امسح الرمز الجديد.",rNOT_ENROLLED:"أنت غير مسجّل في هذه المادة. راجع الإدارة.",rLECTURE_CLOSED:"انتهت هذه المحاضرة.",rMARKED_ABSENT:"سجّلك الدكتور غائباً. راجعه.",rFORBIDDEN:"هذا الحساب لا يمكنه تسجيل الحضور.",rFail:"تعذّر تسجيل الحضور. تحقق من الاتصال وحاول مرة أخرى.",camDenied:"لم يُسمح باستخدام الكاميرا. اسمح بها من إعدادات المتصفح ثم حاول مرة أخرى.",camFail:"تعذّر فتح الكاميرا.",scanLib:"تعذّر تحميل قارئ الرمز. تحقق من الاتصال ثم أعد فتح التطبيق.",logout:"تسجيل الخروج",
     fillAll:"اكتب بيانات الدخول كاملة.",badLogin:"بيانات الدخول غير صحيحة.",inactive:"هذا الحساب معطّل. تواصل مع الإدارة.",
     noStudent:"دخول الطلاب بالرقم الجامعي لم يُفعَّل بعد. استخدم البريد الإلكتروني حالياً.",
@@ -368,7 +369,7 @@ const T = {
     manageTitle:"تعديل أو حذف",opsBtn:"الفصول والقاعات والمواد",opsTitle:"الفصول والقاعات والمواد",semTitle:"الفصل الدراسي",semYear:"السنة الدراسية",semTerm:"رقم الفصل",roomTitle:"القاعات",roomName:"اسم القاعة",courseTitle:"المواد",cSemL:"الفصل الدراسي",cDocL:"الدكتور",cCodeL:"رمز المادة",cCreditL:"الساعات المعتمدة (اختياري)",termWord:"الفصل ",curBadge:"✓ الحالي",setCur:"اجعله الحالي",courseFill:"أكمل: القسم والمستوى والفصل والدكتور والرمز والاسم.",semFill:"اكتب السنة الدراسية.",schTitle:"جدول المحاضرات",schCourse:"المادة",schDay:"اليوم",schStart:"وقت البداية",schEnd:"وقت النهاية",schRoom:"القاعة",schFill:"اختر المادة وحدد وقتي البداية والنهاية.",docTitle:"محاضراتي",lateMin:"يُعدّ الطالب متأخراً بعد (دقيقة)",lateHint:"من يمسح الرمز بعد هذه المدة من بدء المحاضرة يُسجَّل متأخراً.",startLec:"ابدأ المحاضرة",endLec:"إنهاء المحاضرة",endConfirm:"اضغط مرة أخرى لإنهاء المحاضرة",liveInfo:"الرمز يتجدد تلقائياً. اعرض الشاشة على الطلاب ليمسحوه.",presentLbl:"الحاضرون: ",noCourses:"لا توجد مواد مسندة إليك.",lecEnded:"تم إنهاء المحاضرة وتسجيل الغياب لمن لم يحضر.",startFail:"تعذّر بدء المحاضرة.",qrFail:"تعذّر إنشاء الرمز.",qrLib:"تعذّر تحميل مكتبة الرمز. تحقق من الاتصال ثم أعد فتح التطبيق.",schBad:"وقت النهاية يجب أن يكون بعد وقت البداية.",inUse:"لا يمكن الحذف لأنه مستخدم في سجلات أخرى (مثل مواد في هذا الفصل).",days:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],roomFill:"اختر الكلية واكتب اسم القاعة.",edit:"تعديل",cancel:"إلغاء",save:"حفظ التعديل",del:"حذف",delConfirm:"اضغط مرة أخرى للتأكيد",delHint:"الحذف يخفي العنصر من القوائم ولا يمسح الحسابات والسجلات المرتبطة به.",saveOk:"تم الحفظ.",delOk:"تم الحذف.",noRows:"لم يتغيّر شيء. قد لا تملك الصلاحية.",catBtn:"الكليات والأقسام والمستويات",catTitle:"الكليات والأقسام والمستويات",addCollege:"إضافة كلية",addDept:"إضافة قسم",addLevel:"إضافة مستوى",nameAr:"الاسم بالعربية",nameEn:"الاسم بالإنجليزية (اختياري)",add:"إضافة",back:"رجوع",lvlNext:"المستوى التالي: ",lvlAddBtn:"إضافة المستوى ",catFill:"اكتب الاسم بالعربية.",catPick:"اختر الكلية والقسم.",catOk:"تمت الإضافة.",catFail:"تعذّرت الإضافة.",admFill:"أكمل كل الحقول.",admOk:"تم إنشاء الحساب. انسخ كلمة المرور المؤقتة من الأسفل وسلّمها له.",admFail:"تعذّر إنشاء الحساب."},
   en:{loginTitle:"Sign in",loginSub:"Sign in to see your lectures and attendance.",idLabel:"Student ID or email",idHint:"Students use their university ID. Doctors use their email.",pwLabel:"Password",loginBtn:"Sign in",
     chgTitle:"Change your password",chgSub:"Your password is temporary. Choose a new one to continue.",newPw:"New password",newPw2:"Repeat the password",chgBtn:"Save password",
-    doneTitle:"You're signed in",totalStudents:"Total students",coursesW:"Courses",avgRate:"Average attendance",weekRate:"Attendance this week",noWeek:"No finished lectures this week.",quick:"Quick stats",presentToday:"Present today",absentToday:"Absent today",noLecCourses:"Courses with no lectures",lateDocs:"Doctors not started",tools:"Management tools",manStudents:"Students",manSched:"Schedules & courses",manCat:"Colleges & departments",reports:"Reports",statsW:"Statistics",settings:"Settings",attLog:"Attendance log",search:"Search by name or student ID",refine:"Showing the first 100. Use search.",nothing:"No data.",enrolledN:"Enrolled students: ",openNow:"In progress",presentW:"Present",absentW:"Absent",lastLec:"Last lecture: ",startAtt:"Start attendance",todayCourses:"Today's courses",details:"Details",noToday:"Nothing on your schedule today.",todayN:"Lectures today",warnPct:"Send a warning at this absence rate (%)",autoHours:"Auto-close a lecture after (hours)",badNum:"Enter whole numbers.",adminTitle:"Administrator",docOf:"Lecturer, ",docTitleW:"Lecturer",forgot:"Forgot your password?",hello:"Hello, ",thisTerm:"This semester's courses",scanHome:"Scan QR to attend",autoNote:"Your attendance is recorded automatically",gExc:"Excellent",gGood:"Good",gWarn:"Watch your absences",lecW:"Lectures",absW:"Absent",lateW:"Late",termCount:"Courses this semester: ",forgotInfo:"Ask the college administration for a new temporary password.",tabHome:"Home",tabCourses:"My courses",tabScan:"Scan QR",tabLog:"History",tabNotes:"Notifications",tabMe:"Profile",uniNo:"Student ID",major:"Major",rate:"Attendance rate",nLec:"Lectures",nAtt:"Attended",nAbs:"Absent",nLate:"Of which late",doctorL:"Doctor",stPresent:"Present",stLate:"Late",stAbsent:"Absent",noEnrolled:"You have no enrolled courses yet.",noLog:"No attendance records yet.",noNotes:"No notifications.",lecStart:"Lecture started",recAt:"Recorded at",roomL:"Room",nConfirm:"Your attendance was confirmed",nAbsence:"Warning: high absence",absPct:"Your absence rate: ",nOther:"Notification",newMark:"New",loading:"Loading…",loadFail:"Couldn't load some data.",stuTitle:"Record attendance",stuSub:"Open the camera and point it at the code shown in the room.",scanBtn:"Scan attendance code",scanning:"Point the camera at the code…",sending:"Recording your attendance…",
+    doneTitle:"You're signed in",totalStudents:"Total students",coursesW:"Courses",avgRate:"Average attendance",weekRate:"Attendance this week",noWeek:"No finished lectures this week.",quick:"Quick stats",presentToday:"Present today",absentToday:"Absent today",noLecCourses:"Courses with no lectures",lateDocs:"Doctors not started",tools:"Management tools",manStudents:"Students",manSched:"Schedules & courses",manCat:"Colleges & departments",reports:"Reports",statsW:"Statistics",settings:"Settings",attLog:"Attendance log",search:"Search by name or student ID",refine:"Showing the first 100. Use search.",nothing:"No data.",enrolledN:"Enrolled students: ",openNow:"In progress",presentW:"Present",absentW:"Absent",lastLec:"Last lecture: ",startAtt:"Start attendance",todayCourses:"Today's courses",details:"Details",noToday:"Nothing on your schedule today.",todayN:"Lectures today",warnPct:"Send a warning at this absence rate (%)",autoHours:"Auto-close a lecture after (hours)",badNum:"Enter whole numbers.",adminTitle:"Administrator",docOf:"Lecturer, ",docTitleW:"Lecturer",announce:"Announce a lecture",dateL:"Date",endOpt:"End time (optional)",noteL:"Note to students (optional)",sendBtn:"Send notification",needTime:"Set the date and start time.",pastTime:"Choose a time in the future.",sendFail:"Couldn't send the notification.",sentNone:"No students are enrolled in this course, so nothing was sent.",sentOk:"Sent. Students: ",nLecture:"Lecture announcement",noteW:"Doctor's note",sentAt:"Sent: ",forgot:"Forgot your password?",hello:"Hello, ",thisTerm:"This semester's courses",scanHome:"Scan QR to attend",autoNote:"Your attendance is recorded automatically",gExc:"Excellent",gGood:"Good",gWarn:"Watch your absences",lecW:"Lectures",absW:"Absent",lateW:"Late",termCount:"Courses this semester: ",forgotInfo:"Ask the college administration for a new temporary password.",tabHome:"Home",tabCourses:"My courses",tabScan:"Scan QR",tabLog:"History",tabNotes:"Notifications",tabMe:"Profile",uniNo:"Student ID",major:"Major",rate:"Attendance rate",nLec:"Lectures",nAtt:"Attended",nAbs:"Absent",nLate:"Of which late",doctorL:"Doctor",stPresent:"Present",stLate:"Late",stAbsent:"Absent",noEnrolled:"You have no enrolled courses yet.",noLog:"No attendance records yet.",noNotes:"No notifications.",lecStart:"Lecture started",recAt:"Recorded at",roomL:"Room",nConfirm:"Your attendance was confirmed",nAbsence:"Warning: high absence",absPct:"Your absence rate: ",nOther:"Notification",newMark:"New",loading:"Loading…",loadFail:"Couldn't load some data.",stuTitle:"Record attendance",stuSub:"Open the camera and point it at the code shown in the room.",scanBtn:"Scan attendance code",scanning:"Point the camera at the code…",sending:"Recording your attendance…",
     rPresent:"✓ You're marked present",rLate:"✓ You're marked late",rAlready:"Your attendance is already recorded",rAlreadyLate:"Already recorded (late)",rINVALID_CODE:"Invalid code. Scan the code shown now.",rEXPIRED_CODE:"The code expired. Scan the new one.",rNOT_ENROLLED:"You're not enrolled in this course. Contact the administration.",rLECTURE_CLOSED:"This lecture has ended.",rMARKED_ABSENT:"The doctor marked you absent. Talk to them.",rFORBIDDEN:"This account can't record attendance.",rFail:"Couldn't record attendance. Check the connection and try again.",camDenied:"Camera access was blocked. Allow it in the browser settings, then try again.",camFail:"Couldn't open the camera.",scanLib:"Couldn't load the code reader. Check the connection and reopen the app.",logout:"Sign out",
     fillAll:"Enter your sign-in details.",badLogin:"Incorrect sign-in details.",inactive:"This account is disabled. Contact the administration.",
     noStudent:"Student ID sign-in isn't enabled yet. Use your email for now.",
@@ -1026,6 +1027,12 @@ function renderStuData(){
   const nt = $("tab-notes");
   STU.notes.forEach(n => {
     const p = n.params || {};
+    if(n.type==="lecture_announcement"){
+      const when = day(p.starts_at)+" · "+clock(p.starts_at)+(p.ends_at ? " – "+clock(p.ends_at) : "");
+      const e = line(t.nLecture+(n.read_at?"":" • "+t.newMark), p.course_id ? courseName(Number(p.course_id)) : "", when, t.roomL+": "+(p.room||"—"));
+      if(p.note){ const x = mk("small",null,t.noteW+": "+p.note); x.style.cssText = "color:var(--text);font-size:15px;white-space:pre-wrap"; e.append(x); }
+      e.append(mk("small",null,t.sentAt+day(n.created_at)+" · "+clock(n.created_at))); nt.append(e); return;
+    }
     const title = n.type==="attendance_confirmed" ? t.nConfirm : n.type==="absence_warning" ? t.nAbsence : t.nOther+": "+n.type;
     nt.append(line(title+(n.read_at?"":" • "+t.newMark), p.course_id ? courseName(Number(p.course_id)) : "", ...(n.type==="absence_warning" && p.percent!=null ? [t.absPct+p.percent+"%"] : []), day(n.created_at)+" · "+clock(n.created_at)));
   });
@@ -1126,7 +1133,7 @@ async function loadDash(){
   const run = ++dashRun;
   const spec = {
     users:["id,full_name,role,is_active",["id"]], students:["user_id,university_number,department_id,level_id",["user_id"]],
-    doctors:["user_id,department_id",["user_id"]], courses:["id,code,name_ar,name_en,doctor_id,semester_id,is_active",["id"]],
+    doctors:["user_id,department_id",["user_id"]], courses:["id,code,name_ar,name_en,doctor_id,semester_id,is_active,department_id,level_id",["id"]],
     academic_semesters:["id,is_current",["id"]], lectures:["id,course_id,started_at,closed_at",["id"]],
     attendance:["id,lecture_id,student_id,status",["id"]], course_enrollments:["course_id,student_id,status",["student_id","course_id"]],
     course_schedules:["id,course_id,day_of_week,start_time,classroom_id",["id"]], classrooms:["id,name",["id"]],
@@ -1291,6 +1298,7 @@ function doctorHome(box){
     figure("people", last ? val(absent,"attendance") : "—", t.absentW, "#DC2626")));
   if(last){ const c = courses.find(x => x.id===last.course_id); box.append(mk("div","hint",t.lastLec+nm(c)+" — "+day(last.started_at))); }
   const go = btn("main big", () => { say("docMsg",""); show("docView"); window.scrollTo(0,0); }); go.innerHTML = svg("qr"); go.append(mk("span",null,t.startAtt)); box.append(go);
+  const an = btn("main big", () => { $("dashBody").textContent = ""; openDash("announce"); }); an.innerHTML = svg("cal"); an.append(mk("span",null,t.announce)); an.style.marginTop = "12px"; box.append(an);
   box.append(heading(t.todayCourses));
   const sch = todaySchedule(courses);
   sch.forEach(s => {
@@ -1303,6 +1311,45 @@ function doctorHome(box){
   const two = mk("div","box trio two"), r = rateOf(lecs), rf = mk("div","fig");
   rf.append(ring(r), mk("small",null,t.avgRate));
   two.append(figure("cal", val(sch.length,"course_schedules"), t.todayN), rf); box.append(two);
+}
+function announcePage(box){
+  const t = T[lang], courses = activeCourses();
+  if(!courses.length){ box.append(mk("div","box",t.noCourses)); return; }
+  const add = (label, el) => { box.append(mk("label",null,label), el); return el; };
+  const input = type => { const i = mk("input"); i.type = type; i.dir = "ltr"; return i; };
+  const course = add(t.schCourse, mk("select"));
+  courses.forEach(c => course.add(new Option(c.code+" — "+nm(c), c.id)));
+  const who = mk("div","hint"); box.append(who);
+  const showWho = () => {
+    const c = courses.find(x => String(x.id)===course.value), dep = DB.departments.find(x => x.id===c.department_id), lv = DB.academic_levels.find(x => x.id===c.level_id);
+    const n = DB.course_enrollments.filter(e => e.course_id===c.id && e.status==="active").length;
+    who.textContent = (dep?nm(dep):"—")+" • "+t.admLevel+" "+(lv?lv.level_number:"—")+" • "+t.enrolledN+val(n,"course_enrollments");
+  };
+  course.onchange = showWho; showWho();
+  const date = add(t.dateL, input("date")), start = add(t.schStart, input("time")), end = add(t.endOpt, input("time"));
+  const room = add(t.schRoom, mk("select"));
+  room.add(new Option(t.admNone, "")); DB.classrooms.forEach(r => room.add(new Option(r.name, r.id)));
+  const note = add(t.noteL, mk("textarea")); note.maxLength = 500;
+  const msg = mk("div","msg"); msg.setAttribute("role","alert");
+  const tell = (kind, text) => { msg.className = "msg "+kind; msg.textContent = text; };
+  const send = btn("main", async () => {
+    const x = T[lang];
+    if(!date.value || !start.value) return tell("err", x.needTime);
+    const from = new Date(date.value+"T"+start.value), to = end.value ? new Date(date.value+"T"+end.value) : null;
+    if(from <= new Date()) return tell("err", x.pastTime);
+    if(to && to <= from) return tell("err", x.schBad);
+    send.disabled = true; tell("", x.loading);
+    try{
+      const { data, error } = await sb.rpc("announce_lecture", { p_course_id:Number(course.value), p_starts_at:from.toISOString(),
+        p_ends_at:to ? to.toISOString() : null, p_classroom_id:room.value ? Number(room.value) : null, p_note:note.value.trim() || null });
+      if(error) tell("err", x.sendFail+" ["+error.message+"]");
+      else if(!data) tell("err", x.sentNone);
+      // stays disabled after success so one tap too many doesn't notify everyone twice
+      else { tell("ok", x.sentOk+data); [course,date,start,end,room,note].forEach(el => el.addEventListener("input", () => { send.disabled = false; tell("",""); }, { once:true })); return; }
+    }catch(e){ tell("err", x.sendFail+" ["+e.message+"]"); }
+    send.disabled = false;
+  });
+  send.textContent = t.sendBtn; box.append(send, msg);
 }
 function settingsPage(box){
   const t = T[lang];
@@ -1349,7 +1396,7 @@ async function signOutDash(){ leaveLive(); resetDash(); await sb.auth.signOut();
 function renderDash(){
   if(!currentRole || currentRole==="student" || !ME) return;
   const t = T[lang], admin = currentRole==="admin", home = dashTab==="home";
-  const titles = { students:t.manStudents, reports:t.reports, log:t.attLog, settings:t.settings, lecture:t.attLog, course:t.reports };
+  const titles = { students:t.manStudents, reports:t.reports, log:t.attLog, settings:t.settings, lecture:t.attLog, course:t.reports, announce:t.announce };
   $("dashBrand").classList.toggle("hidden", !home);
   $("dashLogo").classList.toggle("hidden", !home);
   $("dashTitle").classList.toggle("hidden", home); $("dashTitle").textContent = titles[dashTab] || "";
@@ -1364,6 +1411,7 @@ function renderDash(){
   const box = $("dashBody");
   // keep what is being typed when a background refresh finishes
   if(dashTab==="settings" && box.dataset.tab===dashTab+lang && box.contains(document.activeElement)) return;
+  if(dashTab==="announce" && box.dataset.tab===dashTab+lang && box.querySelector("textarea")) return;
   box.textContent = ""; box.dataset.tab = dashTab+lang;
   if(!DB){ box.append(mk("div","box",t.loading)); return; }
   if(home){
@@ -1372,7 +1420,7 @@ function renderDash(){
     who.append(mk("div","avatar",(ME.full_name||"?").trim().charAt(0)), text(t.hello+(ME.full_name||""), admin ? t.adminTitle : (dep ? t.docOf+nm(dep) : t.docTitleW)));
     box.append(who);
   }
-  const pages = { home:admin?adminHome:doctorHome, students:studentsPage, reports:reportsPage, course:coursePage, log:logPage, lecture:lecturePage, settings:settingsPage };
+  const pages = { home:admin?adminHome:doctorHome, students:studentsPage, reports:reportsPage, course:coursePage, log:logPage, lecture:lecturePage, settings:settingsPage, announce:announcePage };
   pages[dashTab](box);
 }
 $("dashBack").onclick = () => openDash(dashTab==="lecture" ? "log" : dashTab==="course" ? "reports" : "home");
