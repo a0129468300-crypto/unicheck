@@ -51,7 +51,7 @@ h2{font-size:17px;margin:28px 0 0;padding-top:20px;border-top:1px solid var(--li
 body.stu{padding:0;--navy:#0B2A5B}
 body.stu main{padding:0;max-width:480px}
 body.stu .top{display:none}
-#stuView{padding:0;border:0;border-radius:0;background:none;min-height:100vh;min-height:100dvh;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+#stuView,#dashView{padding:0;border:0;border-radius:0;background:none;min-height:100vh;min-height:100dvh;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .hdr{background:#0B2A5B;color:#fff;display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 34px;border-radius:0 0 26px 26px}
 .hdr .logo{width:44px;height:44px;flex:none}
 .hdr .name{flex:1;min-width:0;font-weight:800;font-size:24px;line-height:1.1}
@@ -93,6 +93,15 @@ button.row,button.item{cursor:pointer}
 .nav button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-height:52px;background:none;border:0;font:inherit;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;padding:0}
 .nav button[aria-current="page"]{color:var(--primary);font-weight:800}
 .nav .fab span.c{width:60px;height:60px;margin-top:-30px;border-radius:50%;background:#0B2A5B;color:#fff;border:4px solid var(--card);display:flex;align-items:center;justify-content:center}
+.ic{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.trio.two{grid-template-columns:1fr 1fr}
+.fig{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:inherit;color:var(--text);gap:2px}
+.fig b{font-size:24px}.fig small{font-size:13px;font-weight:600}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quad .box{margin:0}.quad{margin-top:12px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.tools .box{margin:0;min-height:96px;cursor:pointer;color:var(--primary)}
+button.main.big{display:flex;align-items:center;justify-content:center;gap:12px;min-height:68px;font-size:19px;border-radius:999px}
+#dashNav{grid-template-columns:repeat(4,1fr)}#dashNav .ic{width:26px;height:26px}
+[dir="ltr"] #dashBack svg{transform:scaleX(-1)}
 .hidden{display:none}
 </style>
 </head>
@@ -128,6 +137,7 @@ button.row,button.item{cursor:pointer}
   </section>
 
   <section class="card hidden" id="adminView">
+    <button class="lang toDash" type="button" style="margin-bottom:14px;width:100%" data-t="back" data-to="students"></button>
     <h1 data-t="admTitle"></h1>
     <p class="sub" data-t="admSub"></p>
     <label for="nRole" data-t="admRole"></label>
@@ -148,9 +158,9 @@ button.row,button.item{cursor:pointer}
     <button class="main" id="createBtn" type="button" data-t="admBtn"></button>
     <div class="msg" id="admMsg" role="alert"></div>
     <div id="nResult" dir="ltr" style="display:none;margin-top:12px;padding:12px;border:1px dashed var(--line);border-radius:14px;font-family:monospace;font-size:13px;word-break:break-all"></div>
-    <button class="lang" id="catOpen" type="button" style="margin-top:18px;width:100%" data-t="catBtn"></button>
-    <button class="lang" id="opsOpen" type="button" style="margin-top:10px;width:100%" data-t="opsBtn"></button>
-    <button class="lang" id="outBtn2" type="button" style="margin-top:10px;width:100%" data-t="logout"></button>
+    <button class="lang hidden" id="catOpen" type="button" style="margin-top:18px;width:100%" data-t="catBtn"></button>
+    <button class="lang hidden" id="opsOpen" type="button" style="margin-top:10px;width:100%" data-t="opsBtn"></button>
+    <button class="lang hidden" id="outBtn2" type="button" style="margin-top:10px;width:100%" data-t="logout"></button>
   </section>
 
   <section class="card hidden" id="catView">
@@ -243,6 +253,7 @@ button.row,button.item{cursor:pointer}
   </section>
 
   <section class="card hidden" id="docView">
+    <button class="lang toDash" type="button" style="margin-bottom:14px;width:100%" data-t="back"></button>
     <h1 data-t="docTitle"></h1>
     <div class="msg" id="docMsg" role="alert"></div>
     <div id="docStart">
@@ -263,6 +274,17 @@ button.row,button.item{cursor:pointer}
       <button class="main" id="endLecBtn" type="button" data-t="endLec"></button>
     </div>
     <button class="lang" id="docOut" type="button" style="margin-top:18px;width:100%" data-t="logout"></button>
+  </section>
+
+  <section class="card hidden" id="dashView">
+    <header class="hdr">
+      <button class="hbtn hidden" id="dashBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <svg class="logo" id="dashLogo" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 4L1 9l11 5 11-5z"/><path d="M6 13v4c3 3 9 3 12 0v-4l-6 3z"/></svg>
+      <div class="name" id="dashBrand" dir="ltr">UniCheck<small>SUST</small></div>
+      <h1 id="dashTitle" class="hidden"></h1>
+    </header>
+    <div class="body"><div class="msg err" id="dashErr" role="alert"></div><div id="dashBody"></div></div>
+    <nav class="nav" id="dashNav"></nav>
   </section>
 
   <section class="card hidden" id="stuView">
@@ -334,7 +356,7 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const T = {
   ar:{loginTitle:"تسجيل الدخول",loginSub:"ادخل للوصول إلى محاضراتك وحضورك.",idLabel:"الرقم الجامعي أو البريد الإلكتروني",idHint:"الطالب يدخل برقمه الجامعي، والدكتور ببريده.",pwLabel:"كلمة المرور",loginBtn:"دخول",
     chgTitle:"غيّر كلمة المرور",chgSub:"كلمة مرورك مؤقتة. اختر كلمة مرور جديدة للمتابعة.",newPw:"كلمة المرور الجديدة",newPw2:"أعد كتابة كلمة المرور",chgBtn:"حفظ كلمة المرور",
-    doneTitle:"تم تسجيل الدخول",forgot:"نسيت كلمة المرور؟",hello:"مرحباً ",thisTerm:"مواد هذا الفصل",scanHome:"مسح QR للحضور",autoNote:"سيتم تسجيل حضورك تلقائياً",gExc:"ممتاز",gGood:"جيد",gWarn:"انتبه لغيابك",lecW:"محاضرة",absW:"غياب",lateW:"متأخر",termCount:"المواد المسجلة هذا الفصل: ",forgotInfo:"راجع إدارة الكلية لإصدار كلمة مرور مؤقتة جديدة.",tabHome:"الرئيسية",tabCourses:"موادي",tabScan:"مسح QR",tabLog:"السجل",tabNotes:"الإشعارات",tabMe:"حسابي",uniNo:"الرقم الجامعي",major:"التخصص",rate:"نسبة الحضور",nLec:"المحاضرات",nAtt:"الحضور",nAbs:"الغياب",nLate:"منها متأخر",doctorL:"الدكتور",stPresent:"حاضر",stLate:"متأخر",stAbsent:"غائب",noEnrolled:"لا توجد مواد مسجّلة لك بعد.",noLog:"لا يوجد سجل حضور بعد.",noNotes:"لا توجد إشعارات.",lecStart:"بدأت المحاضرة",recAt:"وقت التسجيل",roomL:"القاعة",nConfirm:"تم تأكيد حضورك",nAbsence:"تنبيه: ارتفاع نسبة الغياب",absPct:"نسبة غيابك: ",nOther:"إشعار",newMark:"جديد",loading:"جارٍ التحميل…",loadFail:"تعذّر تحميل بعض البيانات.",stuTitle:"تسجيل الحضور",stuSub:"افتح الكاميرا ووجّهها إلى الرمز المعروض في القاعة.",scanBtn:"امسح رمز الحضور",scanning:"وجّه الكاميرا إلى الرمز…",sending:"جارٍ تسجيل الحضور…",
+    doneTitle:"تم تسجيل الدخول",totalStudents:"إجمالي الطلاب",coursesW:"المواد الدراسية",avgRate:"متوسط الحضور",weekRate:"نسبة الحضور هذا الأسبوع",noWeek:"لا توجد محاضرات منتهية هذا الأسبوع.",quick:"إحصائيات سريعة",presentToday:"حضور اليوم",absentToday:"غياب اليوم",noLecCourses:"مواد بلا محاضرات",lateDocs:"دكاترة لم يبدؤوا",tools:"أدوات الإدارة",manStudents:"إدارة الطلاب",manSched:"الجداول والمواد",manCat:"الكليات والأقسام",reports:"التقارير",statsW:"الإحصائيات",settings:"الإعدادات",attLog:"سجل الحضور",search:"ابحث بالاسم أو الرقم الجامعي",refine:"تظهر أول 100 نتيجة. استخدم البحث.",nothing:"لا توجد بيانات.",enrolledN:"الطلاب المسجلون: ",openNow:"جارية",presentW:"حاضرون",absentW:"غائبون",lastLec:"آخر محاضرة: ",startAtt:"بدء تسجيل الحضور",todayCourses:"مقرراتي اليوم",details:"التفاصيل",noToday:"لا توجد محاضرات في جدولك اليوم.",todayN:"محاضرات اليوم",warnPct:"نسبة الغياب التي يُرسل عندها التنبيه (٪)",autoHours:"إغلاق المحاضرة تلقائياً بعد (ساعة)",badNum:"أدخل أرقاماً صحيحة.",adminTitle:"مدير النظام",docOf:"أستاذ في قسم ",docTitleW:"أستاذ",forgot:"نسيت كلمة المرور؟",hello:"مرحباً ",thisTerm:"مواد هذا الفصل",scanHome:"مسح QR للحضور",autoNote:"سيتم تسجيل حضورك تلقائياً",gExc:"ممتاز",gGood:"جيد",gWarn:"انتبه لغيابك",lecW:"محاضرة",absW:"غياب",lateW:"متأخر",termCount:"المواد المسجلة هذا الفصل: ",forgotInfo:"راجع إدارة الكلية لإصدار كلمة مرور مؤقتة جديدة.",tabHome:"الرئيسية",tabCourses:"موادي",tabScan:"مسح QR",tabLog:"السجل",tabNotes:"الإشعارات",tabMe:"حسابي",uniNo:"الرقم الجامعي",major:"التخصص",rate:"نسبة الحضور",nLec:"المحاضرات",nAtt:"الحضور",nAbs:"الغياب",nLate:"منها متأخر",doctorL:"الدكتور",stPresent:"حاضر",stLate:"متأخر",stAbsent:"غائب",noEnrolled:"لا توجد مواد مسجّلة لك بعد.",noLog:"لا يوجد سجل حضور بعد.",noNotes:"لا توجد إشعارات.",lecStart:"بدأت المحاضرة",recAt:"وقت التسجيل",roomL:"القاعة",nConfirm:"تم تأكيد حضورك",nAbsence:"تنبيه: ارتفاع نسبة الغياب",absPct:"نسبة غيابك: ",nOther:"إشعار",newMark:"جديد",loading:"جارٍ التحميل…",loadFail:"تعذّر تحميل بعض البيانات.",stuTitle:"تسجيل الحضور",stuSub:"افتح الكاميرا ووجّهها إلى الرمز المعروض في القاعة.",scanBtn:"امسح رمز الحضور",scanning:"وجّه الكاميرا إلى الرمز…",sending:"جارٍ تسجيل الحضور…",
     rPresent:"✓ تم تسجيل حضورك بنجاح",rLate:"✓ تم تسجيلك متأخراً",rAlready:"تم تسجيل حضورك مسبقاً في هذه المحاضرة",rAlreadyLate:"تم تسجيل حضورك مسبقاً في هذه المحاضرة (متأخر)",rINVALID_CODE:"رمز غير صالح. امسح الرمز المعروض الآن.",rEXPIRED_CODE:"انتهت صلاحية الرمز. امسح الرمز الجديد.",rNOT_ENROLLED:"أنت غير مسجّل في هذه المادة. راجع الإدارة.",rLECTURE_CLOSED:"انتهت هذه المحاضرة.",rMARKED_ABSENT:"سجّلك الدكتور غائباً. راجعه.",rFORBIDDEN:"هذا الحساب لا يمكنه تسجيل الحضور.",rFail:"تعذّر تسجيل الحضور. تحقق من الاتصال وحاول مرة أخرى.",camDenied:"لم يُسمح باستخدام الكاميرا. اسمح بها من إعدادات المتصفح ثم حاول مرة أخرى.",camFail:"تعذّر فتح الكاميرا.",scanLib:"تعذّر تحميل قارئ الرمز. تحقق من الاتصال ثم أعد فتح التطبيق.",logout:"تسجيل الخروج",
     fillAll:"اكتب بيانات الدخول كاملة.",badLogin:"بيانات الدخول غير صحيحة.",inactive:"هذا الحساب معطّل. تواصل مع الإدارة.",
     noStudent:"دخول الطلاب بالرقم الجامعي لم يُفعَّل بعد. استخدم البريد الإلكتروني حالياً.",
@@ -346,7 +368,7 @@ const T = {
     manageTitle:"تعديل أو حذف",opsBtn:"الفصول والقاعات والمواد",opsTitle:"الفصول والقاعات والمواد",semTitle:"الفصل الدراسي",semYear:"السنة الدراسية",semTerm:"رقم الفصل",roomTitle:"القاعات",roomName:"اسم القاعة",courseTitle:"المواد",cSemL:"الفصل الدراسي",cDocL:"الدكتور",cCodeL:"رمز المادة",cCreditL:"الساعات المعتمدة (اختياري)",termWord:"الفصل ",curBadge:"✓ الحالي",setCur:"اجعله الحالي",courseFill:"أكمل: القسم والمستوى والفصل والدكتور والرمز والاسم.",semFill:"اكتب السنة الدراسية.",schTitle:"جدول المحاضرات",schCourse:"المادة",schDay:"اليوم",schStart:"وقت البداية",schEnd:"وقت النهاية",schRoom:"القاعة",schFill:"اختر المادة وحدد وقتي البداية والنهاية.",docTitle:"محاضراتي",lateMin:"يُعدّ الطالب متأخراً بعد (دقيقة)",lateHint:"من يمسح الرمز بعد هذه المدة من بدء المحاضرة يُسجَّل متأخراً.",startLec:"ابدأ المحاضرة",endLec:"إنهاء المحاضرة",endConfirm:"اضغط مرة أخرى لإنهاء المحاضرة",liveInfo:"الرمز يتجدد تلقائياً. اعرض الشاشة على الطلاب ليمسحوه.",presentLbl:"الحاضرون: ",noCourses:"لا توجد مواد مسندة إليك.",lecEnded:"تم إنهاء المحاضرة وتسجيل الغياب لمن لم يحضر.",startFail:"تعذّر بدء المحاضرة.",qrFail:"تعذّر إنشاء الرمز.",qrLib:"تعذّر تحميل مكتبة الرمز. تحقق من الاتصال ثم أعد فتح التطبيق.",schBad:"وقت النهاية يجب أن يكون بعد وقت البداية.",inUse:"لا يمكن الحذف لأنه مستخدم في سجلات أخرى (مثل مواد في هذا الفصل).",days:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],roomFill:"اختر الكلية واكتب اسم القاعة.",edit:"تعديل",cancel:"إلغاء",save:"حفظ التعديل",del:"حذف",delConfirm:"اضغط مرة أخرى للتأكيد",delHint:"الحذف يخفي العنصر من القوائم ولا يمسح الحسابات والسجلات المرتبطة به.",saveOk:"تم الحفظ.",delOk:"تم الحذف.",noRows:"لم يتغيّر شيء. قد لا تملك الصلاحية.",catBtn:"الكليات والأقسام والمستويات",catTitle:"الكليات والأقسام والمستويات",addCollege:"إضافة كلية",addDept:"إضافة قسم",addLevel:"إضافة مستوى",nameAr:"الاسم بالعربية",nameEn:"الاسم بالإنجليزية (اختياري)",add:"إضافة",back:"رجوع",lvlNext:"المستوى التالي: ",lvlAddBtn:"إضافة المستوى ",catFill:"اكتب الاسم بالعربية.",catPick:"اختر الكلية والقسم.",catOk:"تمت الإضافة.",catFail:"تعذّرت الإضافة.",admFill:"أكمل كل الحقول.",admOk:"تم إنشاء الحساب. انسخ كلمة المرور المؤقتة من الأسفل وسلّمها له.",admFail:"تعذّر إنشاء الحساب."},
   en:{loginTitle:"Sign in",loginSub:"Sign in to see your lectures and attendance.",idLabel:"Student ID or email",idHint:"Students use their university ID. Doctors use their email.",pwLabel:"Password",loginBtn:"Sign in",
     chgTitle:"Change your password",chgSub:"Your password is temporary. Choose a new one to continue.",newPw:"New password",newPw2:"Repeat the password",chgBtn:"Save password",
-    doneTitle:"You're signed in",forgot:"Forgot your password?",hello:"Hello, ",thisTerm:"This semester's courses",scanHome:"Scan QR to attend",autoNote:"Your attendance is recorded automatically",gExc:"Excellent",gGood:"Good",gWarn:"Watch your absences",lecW:"Lectures",absW:"Absent",lateW:"Late",termCount:"Courses this semester: ",forgotInfo:"Ask the college administration for a new temporary password.",tabHome:"Home",tabCourses:"My courses",tabScan:"Scan QR",tabLog:"History",tabNotes:"Notifications",tabMe:"Profile",uniNo:"Student ID",major:"Major",rate:"Attendance rate",nLec:"Lectures",nAtt:"Attended",nAbs:"Absent",nLate:"Of which late",doctorL:"Doctor",stPresent:"Present",stLate:"Late",stAbsent:"Absent",noEnrolled:"You have no enrolled courses yet.",noLog:"No attendance records yet.",noNotes:"No notifications.",lecStart:"Lecture started",recAt:"Recorded at",roomL:"Room",nConfirm:"Your attendance was confirmed",nAbsence:"Warning: high absence",absPct:"Your absence rate: ",nOther:"Notification",newMark:"New",loading:"Loading…",loadFail:"Couldn't load some data.",stuTitle:"Record attendance",stuSub:"Open the camera and point it at the code shown in the room.",scanBtn:"Scan attendance code",scanning:"Point the camera at the code…",sending:"Recording your attendance…",
+    doneTitle:"You're signed in",totalStudents:"Total students",coursesW:"Courses",avgRate:"Average attendance",weekRate:"Attendance this week",noWeek:"No finished lectures this week.",quick:"Quick stats",presentToday:"Present today",absentToday:"Absent today",noLecCourses:"Courses with no lectures",lateDocs:"Doctors not started",tools:"Management tools",manStudents:"Students",manSched:"Schedules & courses",manCat:"Colleges & departments",reports:"Reports",statsW:"Statistics",settings:"Settings",attLog:"Attendance log",search:"Search by name or student ID",refine:"Showing the first 100. Use search.",nothing:"No data.",enrolledN:"Enrolled students: ",openNow:"In progress",presentW:"Present",absentW:"Absent",lastLec:"Last lecture: ",startAtt:"Start attendance",todayCourses:"Today's courses",details:"Details",noToday:"Nothing on your schedule today.",todayN:"Lectures today",warnPct:"Send a warning at this absence rate (%)",autoHours:"Auto-close a lecture after (hours)",badNum:"Enter whole numbers.",adminTitle:"Administrator",docOf:"Lecturer, ",docTitleW:"Lecturer",forgot:"Forgot your password?",hello:"Hello, ",thisTerm:"This semester's courses",scanHome:"Scan QR to attend",autoNote:"Your attendance is recorded automatically",gExc:"Excellent",gGood:"Good",gWarn:"Watch your absences",lecW:"Lectures",absW:"Absent",lateW:"Late",termCount:"Courses this semester: ",forgotInfo:"Ask the college administration for a new temporary password.",tabHome:"Home",tabCourses:"My courses",tabScan:"Scan QR",tabLog:"History",tabNotes:"Notifications",tabMe:"Profile",uniNo:"Student ID",major:"Major",rate:"Attendance rate",nLec:"Lectures",nAtt:"Attended",nAbs:"Absent",nLate:"Of which late",doctorL:"Doctor",stPresent:"Present",stLate:"Late",stAbsent:"Absent",noEnrolled:"You have no enrolled courses yet.",noLog:"No attendance records yet.",noNotes:"No notifications.",lecStart:"Lecture started",recAt:"Recorded at",roomL:"Room",nConfirm:"Your attendance was confirmed",nAbsence:"Warning: high absence",absPct:"Your absence rate: ",nOther:"Notification",newMark:"New",loading:"Loading…",loadFail:"Couldn't load some data.",stuTitle:"Record attendance",stuSub:"Open the camera and point it at the code shown in the room.",scanBtn:"Scan attendance code",scanning:"Point the camera at the code…",sending:"Recording your attendance…",
     rPresent:"✓ You're marked present",rLate:"✓ You're marked late",rAlready:"Your attendance is already recorded",rAlreadyLate:"Already recorded (late)",rINVALID_CODE:"Invalid code. Scan the code shown now.",rEXPIRED_CODE:"The code expired. Scan the new one.",rNOT_ENROLLED:"You're not enrolled in this course. Contact the administration.",rLECTURE_CLOSED:"This lecture has ended.",rMARKED_ABSENT:"The doctor marked you absent. Talk to them.",rFORBIDDEN:"This account can't record attendance.",rFail:"Couldn't record attendance. Check the connection and try again.",camDenied:"Camera access was blocked. Allow it in the browser settings, then try again.",camFail:"Couldn't open the camera.",scanLib:"Couldn't load the code reader. Check the connection and reopen the app.",logout:"Sign out",
     fillAll:"Enter your sign-in details.",badLogin:"Incorrect sign-in details.",inactive:"This account is disabled. Contact the administration.",
     noStudent:"Student ID sign-in isn't enabled yet. Use your email for now.",
@@ -372,11 +394,12 @@ function applyLang(){
   renderOps();
   renderDoctor();
   renderStudent();
+  renderDash();
   if(currentRole) $("doneRole").textContent = T[lang].role[currentRole] || "";
 }
 $("langBtn").onclick = () => { lang = lang==="ar" ? "en" : "ar"; try{localStorage.setItem("lang",lang)}catch(e){} applyLang(); if(currentUid) sb.rpc("set_my_language", { p_lang:lang }).then(()=>{}, ()=>{}); };
 
-function show(view){ document.body.classList.toggle("stu", view==="stuView"); ["loginView","changeView","doneView","adminView","catView","opsView","docView","stuView"].forEach(v => $(v).classList.toggle("hidden", v!==view)); }
+function show(view){ document.body.classList.toggle("stu", view==="stuView" || view==="dashView"); ["loginView","changeView","doneView","adminView","catView","opsView","docView","stuView","dashView"].forEach(v => $(v).classList.toggle("hidden", v!==view)); }
 function say(id, key, kind){ const el=$(id); el.className="msg "+(kind||""); el.textContent = key ? T[lang][key] : ""; }
 
 // ---- Flow ----
@@ -385,7 +408,7 @@ let currentRole = null, currentUid = null;
 async function afterLogin(){
   const { data:{ user } } = await sb.auth.getUser();
   if(!user){ show("loginView"); return; }
-  resetStudent();
+  resetStudent(); resetDash();
   const { data, error } = await sb.from("users").select("*").eq("id", user.id).maybeSingle();
   if(error || !data){
     await sb.auth.signOut(); show("loginView"); say("loginMsg","profileFail","err");
@@ -396,7 +419,8 @@ async function afterLogin(){
   currentRole = data.role; currentUid = user.id;
   if(data.must_change_password){ show("changeView"); return; }
   $("doneRole").textContent = T[lang].role[currentRole] || "";
-  show(currentRole === "admin" ? "adminView" : currentRole === "doctor" ? "docView" : currentRole === "student" ? "stuView" : "doneView");
+  show(currentRole === "admin" || currentRole === "doctor" ? "dashView" : currentRole === "student" ? "stuView" : "doneView");
+  if(currentRole === "admin" || currentRole === "doctor"){ ME = data; openDash("home"); loadDash(); }
   if(currentRole === "student"){ ME = data; openTab("home"); }
   if(currentRole === "admin") loadLists();
   if(currentRole === "doctor") loadDoctor();
@@ -525,7 +549,7 @@ function refreshCat(){
 $("lCollege").onchange = refreshCat;
 $("lDept").onchange = refreshCat;
 $("catOpen").onclick = () => { MSG = "catMsg"; say(MSG,""); refreshCat(); refreshManage(); show("catView"); };
-$("catBack").onclick = () => { say("admMsg",""); show("adminView"); };
+$("catBack").onclick = () => { editing = null; openDash("home"); loadDash(); };
 
 async function catInsert(btn, table, row, after){
   say(MSG,"");
@@ -692,7 +716,7 @@ async function setCurrent(id, btn){
 $("cCollege").onchange = renderOps;
 $("cDept").onchange = renderOps;
 $("opsOpen").onclick = () => { MSG = "opsMsg"; say(MSG,""); renderOps(); show("opsView"); };
-$("opsBack").onclick = () => { say("admMsg",""); show("adminView"); };
+$("opsBack").onclick = () => { editing = null; openDash("home"); loadDash(); };
 $("addSemBtn").onclick = () => {
   const y = $("sYear").value.trim();
   if(!y){ say(MSG,"semFill","err"); return; }
@@ -790,7 +814,7 @@ async function loadDoctor(){
   if(c.error){ dmsg("profileFail","err",c.error.message); return; }
   if(!DOC.courses.length){ dmsg("noCourses","err"); return; }
   const o = await sb.from("lectures").select("id,course_id").eq("started_by",currentUid).is("closed_at",null).order("started_at",{ascending:false}).limit(1);
-  if(o.data && o.data.length) enterLive(o.data[0].id, o.data[0].course_id);
+  if(o.data && o.data.length){ enterLive(o.data[0].id, o.data[0].course_id); show("docView"); }
 }
 function qrSvg(text){
   const q = qrcode(0,"M"); q.addData(text); q.make();
@@ -847,7 +871,7 @@ $("endLecBtn").onclick = async () => {
   if(error){ dmsg("catFail","err",error.message); return; }
   leaveLive(); dmsg("lecEnded","ok");
 };
-$("docOut").onclick = async () => { leaveLive(); await sb.auth.signOut(); currentRole = null; currentUid = null; show("loginView"); };
+$("docOut").onclick = async () => { leaveLive(); resetDash(); await sb.auth.signOut(); currentRole = null; currentUid = null; show("loginView"); };
 
 // ---- Student: scan QR ----
 // The database decides the result; the app only reads the code and shows the answer.
@@ -1082,6 +1106,277 @@ $("stuOut").onclick = async () => { stopScan(); resetStudent(); await sb.auth.si
 document.addEventListener("visibilitychange", () => { if(document.hidden && camStream){ stopScan(); stuSay(""); } });
 
 $("outBtn2").onclick = async () => { await sb.auth.signOut(); currentRole=null; show("loginView"); };
+
+// ---- Admin & doctor dashboards ----
+let DB = null, dashTab = "home", dashPick = null, dashRun = 0, dashQuery = "";
+const today = () => new Date().toDateString();
+async function allRows(table, cols, orders, tweak){
+  const out = [];
+  for(let from=0;;from+=1000){
+    let q = sb.from(table).select(cols); if(tweak) q = tweak(q);
+    orders.forEach(o => q = q.order(o));
+    const { data, error } = await q.range(from, from+999);
+    if(error) throw error;
+    out.push(...(data||[]));
+    if(!data || data.length < 1000) return out;
+  }
+}
+function resetDash(){ dashRun++; DB = null; dashTab = "home"; dashPick = null; dashQuery = ""; $("dashBody").textContent = ""; $("dashErr").textContent = ""; }
+async function loadDash(){
+  const run = ++dashRun;
+  const spec = {
+    users:["id,full_name,role,is_active",["id"]], students:["user_id,university_number,department_id,level_id",["user_id"]],
+    doctors:["user_id,department_id",["user_id"]], courses:["id,code,name_ar,name_en,doctor_id,semester_id,is_active",["id"]],
+    academic_semesters:["id,is_current",["id"]], lectures:["id,course_id,started_at,closed_at",["id"]],
+    attendance:["id,lecture_id,student_id,status",["id"]], course_enrollments:["course_id,student_id,status",["student_id","course_id"]],
+    course_schedules:["id,course_id,day_of_week,start_time,classroom_id",["id"]], classrooms:["id,name",["id"]],
+    departments:["id,name_ar,name_en",["id"]], academic_levels:["id,level_number",["id"]]
+  };
+  if(currentRole === "admin") spec.app_settings = ["absence_warning_percent,auto_close_hours",["id"]];
+  const d = { failed:[], errors:[] };
+  await Promise.all(Object.entries(spec).map(async ([t,[cols,ord]]) => {
+    try{ d[t] = await allRows(t, cols, ord); }catch(e){ d[t] = []; d.failed.push(t); d.errors.push(e.message); }
+  }));
+  if(run !== dashRun) return;
+  DB = d;
+  $("dashErr").textContent = d.errors.length ? T[lang].loadFail+" ["+d.errors[0]+"]" : "";
+  renderDash();
+}
+function openDash(tab, pick){
+  dashTab = tab; dashPick = pick==null ? null : pick; show("dashView"); renderDash(); window.scrollTo(0,0);
+}
+const bad = (...t) => t.some(x => DB.failed.includes(x));
+const val = (v, ...t) => bad(...t) ? "—" : String(v);
+const person = id => (DB.users.find(u => u.id===id) || {}).full_name || "—";
+function activeCourses(){
+  const term = DB.academic_semesters.filter(x => x.is_current).map(x => x.id);
+  return DB.courses.filter(c => c.is_active && (!term.length || term.includes(c.semester_id)) && (currentRole==="admin" || c.doctor_id===currentUid));
+}
+// rates use finished lectures only: absences are written when a lecture is closed
+function recordsOf(lectures){ const ids = new Set(lectures.map(l => l.id)); return DB.attendance.filter(a => ids.has(a.lecture_id)); }
+function rateOf(lectures){ return bad("lectures","attendance") ? null : pct(tally(recordsOf(lectures.filter(l => l.closed_at)))); }
+const ICON = {
+  home:"M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10", stats:"M5 20v-6M12 20V8M19 20V4", log:"M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 3",
+  gear:"M12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2", out:"M10 4H4v16h6M15 8l4 4-4 4M19 12H9",
+  people:"M9 5a3 3 0 100 6 3 3 0 000-6zM3 20c0-6 12-6 12 0M17 7a2.5 2.5 0 110 5M17 15c3 0 4 2 4 5", book:"M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14",
+  cal:"M4 6h16v15H4zM4 10h16M8 3v5M16 3v5", file:"M6 3h9l4 4v14H6zM9 17v-4M12 17v-7M15 17v-2", qr:"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM20 20h0"
+};
+const svg = k => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+ICON[k]+'"/></svg>';
+function btn(cls, onclick){ const b = mk("button",cls); b.type = "button"; b.onclick = onclick; return b; }
+function figure(icon, value, label, color){
+  const e = mk("div","fig"); const i = mk("span"); i.innerHTML = svg(icon); i.style.color = color||"#2563EB";
+  e.append(i, mk("b",null,value), mk("small",null,label)); return e;
+}
+function trio(...f){ const e = mk("div","box trio"); e.append(...f); return e; }
+function heading(t){ return mk("div","sec",t); }
+function rateRow(title, sub, r, onclick){
+  const e = onclick ? btn("box row", onclick) : mk("div","box row");
+  const p = mk("span","pill", r===null ? "—" : r+"%"); p.style.setProperty("--c", tone(r));
+  e.append(text(title, sub), p); return e;
+}
+function weekChart(){
+  const t = T[lang], start = new Date(); start.setHours(0,0,0,0); start.setDate(start.getDate() - ((start.getDay()+1)%7)); // week starts Saturday
+  const pts = [];
+  for(let i=0;i<7;i++){
+    const d = new Date(start); d.setDate(d.getDate()+i);
+    pts.push({ dow:d.getDay(), r:rateOf(DB.lectures.filter(l => new Date(l.started_at).toDateString()===d.toDateString())) });
+  }
+  const box = mk("div","box"); box.append(mk("b",null,t.weekRate));
+  if(pts.every(p => p.r===null)){ box.append(mk("div","hint",t.noWeek)); return box; }
+  const X = i => lang==="ar" ? 300 - i*42 : 48 + i*42, Y = r => 110 - r;
+  let s = '<svg viewBox="0 0 340 140" dir="ltr" role="img" style="direction:ltr;width:100%;height:auto;margin-top:8px">';
+  [0,50,100].forEach(v => s += '<path d="M30 '+Y(v)+'H320" style="stroke:var(--line)"/><text x="'+(lang==="ar"?338:2)+'" y="'+(Y(v)+3)+'" font-size="9" text-anchor="'+(lang==="ar"?"end":"start")+'" style="fill:var(--muted)">'+v+'%</text>');
+  let path = "", gap = true;
+  pts.forEach((p,i) => { if(p.r===null){ gap = true; return; } path += (gap?"M":"L")+X(i)+" "+Y(p.r); gap = false; });
+  s += '<path d="'+path+'" fill="none" stroke="#2563EB" stroke-width="3"/>';
+  pts.forEach((p,i) => {
+    if(p.r!==null) s += '<circle cx="'+X(i)+'" cy="'+Y(p.r)+'" r="4" fill="#2563EB"><title>'+p.r+'%</title></circle><text x="'+X(i)+'" y="'+(Y(p.r)-7)+'" font-size="9" text-anchor="middle" style="fill:var(--text)">'+p.r+'%</text>';
+    s += '<text x="'+X(i)+'" y="132" font-size="9" text-anchor="middle" style="fill:var(--muted)">'+(lang==="ar" ? t.days[p.dow].replace(/^ال/,"") : t.days[p.dow].slice(0,3))+'</text>';
+  });
+  const g = mk("div"); g.innerHTML = s+'</svg>'; box.append(g); return box;
+}
+function todaySchedule(courses){
+  const ids = new Set(courses.map(c => c.id)), dow = new Date().getDay();
+  return DB.course_schedules.filter(s => ids.has(s.course_id) && s.day_of_week===dow).sort((a,b) => String(a.start_time).localeCompare(String(b.start_time)));
+}
+function adminHome(box){
+  const t = T[lang], courses = activeCourses(), todays = DB.lectures.filter(l => new Date(l.started_at).toDateString()===today());
+  const recs = recordsOf(todays), absent = recs.filter(a => a.status==="absent").length, r = rateOf(DB.lectures);
+  box.append(trio(
+    figure("people", val(DB.users.filter(u => u.role==="student" && u.is_active).length,"users"), t.totalStudents),
+    figure("book", val(courses.length,"courses","academic_semesters"), t.coursesW),
+    figure("cal", r===null?"—":r+"%", t.avgRate)), weekChart(), heading(t.quick));
+  // a doctor is "not started" when a class time has passed today and no lecture was opened for that course
+  const now = new Date().toTimeString().slice(0,8);
+  const missed = new Set(todaySchedule(courses).filter(s => String(s.start_time) <= now && !todays.some(l => l.course_id===s.course_id)).map(s => (courses.find(c => c.id===s.course_id)||{}).doctor_id));
+  const quad = mk("div","quad");
+  quad.append(
+    figure("people", val(recs.length-absent,"lectures","attendance"), t.presentToday, "#16A34A"),
+    figure("people", val(absent,"lectures","attendance"), t.absentToday, "#DC2626"),
+    figure("cal", val(courses.filter(c => !DB.lectures.some(l => l.course_id===c.id)).length,"courses","lectures"), t.noLecCourses, "#EA8A1F"),
+    figure("people", val(missed.size,"course_schedules","lectures","courses"), t.lateDocs, "#7C3AED"));
+  [...quad.children].forEach(c => c.className = "box fig");
+  box.append(quad, heading(t.tools));
+  const tools = mk("div","tools");
+  [["people",t.manStudents,() => openDash("students")], ["cal",t.manSched,() => $("opsOpen").onclick()],
+   ["book",t.manCat,() => $("catOpen").onclick()], ["file",t.reports,() => openDash("reports")]].forEach(([i,l,f]) => {
+    const b = btn("box fig", f); b.innerHTML = svg(i); b.append(mk("small",null,l)); tools.append(b); });
+  box.append(tools);
+}
+function studentsPage(box){
+  const t = T[lang];
+  const add = btn("main", () => { MSG = "admMsg"; say("admMsg",""); show("adminView"); }); add.textContent = t.admTitle; box.append(add);
+  const q = mk("input"); q.type = "search"; q.placeholder = t.search; q.value = dashQuery; q.style.marginTop = "12px";
+  const list = mk("div");
+  const draw = () => {
+    list.textContent = "";
+    const rows = DB.users.filter(u => u.role==="student").map(u => ({ u, s:DB.students.find(x => x.user_id===u.id) || {} }))
+      .filter(({u,s}) => ((u.full_name||"")+" "+(s.university_number||"")).includes(dashQuery.trim()));
+    rows.slice(0,100).forEach(({u,s}) => {
+      const dep = DB.departments.find(x => x.id===s.department_id), lv = DB.academic_levels.find(x => x.id===s.level_id);
+      list.append(line(u.full_name||"—", t.uniNo+": "+(s.university_number||"—"), (dep?nm(dep):"—")+" • "+t.admLevel+" "+(lv?lv.level_number:"—")));
+    });
+    if(rows.length > 100) list.append(mk("div","hint",t.refine));
+    if(!rows.length) list.append(mk("div","box",t.nothing));
+  };
+  q.oninput = () => { dashQuery = q.value; draw(); };
+  draw(); box.append(q, list);
+}
+function reportsPage(box){
+  const t = T[lang], courses = activeCourses();
+  courses.forEach(c => {
+    const lecs = DB.lectures.filter(l => l.course_id===c.id);
+    box.append(rateRow(nm(c), (currentRole==="admin" ? person(c.doctor_id)+" · " : "")+t.nLec+": "+val(lecs.length,"lectures"), rateOf(lecs), () => openDash("course", c.id)));
+  });
+  if(!courses.length) box.append(mk("div","box",t.nothing));
+}
+function coursePage(box){
+  const t = T[lang], c = DB.courses.find(x => x.id===dashPick); if(!c) return;
+  const lecs = DB.lectures.filter(l => l.course_id===c.id && l.closed_at), recs = recordsOf(lecs);
+  const ids = DB.course_enrollments.filter(e => e.course_id===c.id && e.status==="active").map(e => e.student_id);
+  box.append(rateRow(nm(c), t.enrolledN+val(ids.length,"course_enrollments"), rateOf(lecs)));
+  ids.forEach(id => {
+    const n = tally(recs.filter(a => a.student_id===id));
+    box.append(rateRow(person(id), t.absW+": "+val(n.abs,"attendance")+" · "+t.lateW+": "+val(n.late,"attendance"), bad("attendance","lectures") ? null : pct(n)));
+  });
+}
+function logPage(box){
+  const t = T[lang], courses = activeCourses();
+  const lecs = DB.lectures.filter(l => courses.some(c => c.id===l.course_id)).sort((a,b) => new Date(b.started_at)-new Date(a.started_at));
+  lecs.forEach(l => {
+    const n = tally(recordsOf([l])), e = btn("item", () => openDash("lecture", l.id));
+    e.append(mk("b",null,nm(courses.find(c => c.id===l.course_id))), mk("small",null,day(l.started_at)+" · "+clock(l.started_at)),
+      mk("small",null,t.nAtt+": "+val(n.att,"attendance")+" · "+t.absW+": "+val(n.abs,"attendance")+(l.closed_at?"":" · "+t.openNow)));
+    box.append(e);
+  });
+  if(!lecs.length) box.append(mk("div","box",t.noLog));
+}
+function lecturePage(box){
+  const t = T[lang], l = DB.lectures.find(x => x.id===dashPick); if(!l) return;
+  const c = DB.courses.find(x => x.id===l.course_id), names = { present:t.stPresent, late:t.stLate, absent:t.stAbsent };
+  box.append(line(c?nm(c):"—", day(l.started_at)+" · "+clock(l.started_at)));
+  const recs = recordsOf([l]);
+  recs.forEach(a => { const e = line(person(a.student_id)); e.append(mk("small","st-"+a.status,names[a.status]||a.status)); box.append(e); });
+  if(!recs.length) box.append(mk("div","box",t.noLog));
+}
+function doctorHome(box){
+  const t = T[lang], courses = activeCourses(), ids = new Set(courses.map(c => c.id));
+  const lecs = DB.lectures.filter(l => ids.has(l.course_id));
+  const last = lecs.slice().sort((a,b) => new Date(b.started_at)-new Date(a.started_at))[0];
+  const recs = last ? recordsOf([last]) : [], absent = recs.filter(a => a.status==="absent").length;
+  const mine = new Set(DB.course_enrollments.filter(e => ids.has(e.course_id) && e.status==="active").map(e => e.student_id));
+  box.append(trio(
+    figure("people", val(mine.size,"course_enrollments","courses"), t.totalStudents),
+    figure("people", last ? val(recs.length-absent,"attendance") : "—", t.presentW, "#16A34A"),
+    figure("people", last ? val(absent,"attendance") : "—", t.absentW, "#DC2626")));
+  if(last){ const c = courses.find(x => x.id===last.course_id); box.append(mk("div","hint",t.lastLec+nm(c)+" — "+day(last.started_at))); }
+  const go = btn("main big", () => { say("docMsg",""); show("docView"); window.scrollTo(0,0); }); go.innerHTML = svg("qr"); go.append(mk("span",null,t.startAtt)); box.append(go);
+  box.append(heading(t.todayCourses));
+  const sch = todaySchedule(courses);
+  sch.forEach(s => {
+    const c = courses.find(x => x.id===s.course_id), room = DB.classrooms.find(x => x.id===s.classroom_id);
+    const e = btn("box row", () => openDash("course", c.id)), p = mk("span","pill",t.details); p.style.setProperty("--c","#2563EB");
+    e.append(text(nm(c), (room?room.name+" • ":"")+String(s.start_time).slice(0,5)), p); box.append(e);
+  });
+  if(!sch.length) box.append(mk("div","box",t.noToday));
+  box.append(heading(t.quick));
+  const two = mk("div","box trio two"), r = rateOf(lecs), rf = mk("div","fig");
+  rf.append(ring(r), mk("small",null,t.avgRate));
+  two.append(figure("cal", val(sch.length,"course_schedules"), t.todayN), rf); box.append(two);
+}
+function settingsPage(box){
+  const t = T[lang];
+  if(currentRole === "admin"){
+    const cfg = DB.app_settings && DB.app_settings[0] || {};
+    const field = (label, v) => { const i = mk("input"); i.type = "number"; i.min = 1; i.inputMode = "numeric"; i.dir = "ltr"; i.value = v==null ? "" : v; box.append(mk("label",null,label), i); return i; };
+    const a = field(t.warnPct, cfg.absence_warning_percent), h = field(t.autoHours, cfg.auto_close_hours);
+    const msg = mk("div","msg");
+    const sv = btn("main", async () => {
+      const p = Number(a.value), n = Number(h.value);
+      if(!(Number.isInteger(p) && p>0 && p<=100 && Number.isInteger(n) && n>0)){ msg.className = "msg err"; msg.textContent = T[lang].badNum; return; }
+      sv.disabled = true;
+      const { error } = await sb.rpc("update_app_settings", { p_absence_warning_percent:p, p_auto_close_hours:n });
+      sv.disabled = false;
+      msg.className = "msg "+(error?"err":"ok"); msg.textContent = error ? T[lang].catFail+" ["+error.message+"]" : T[lang].saveOk;
+      if(!error && DB.app_settings) DB.app_settings = [{ absence_warning_percent:p, auto_close_hours:n }];
+    });
+    sv.textContent = t.save; box.append(sv, msg);
+  } else {
+    const p1 = mk("input"), p2 = mk("input"), msg = mk("div","msg");
+    [p1,p2].forEach(i => { i.type = "password"; i.autocomplete = "new-password"; i.dir = "ltr"; });
+    const sv = btn("main", async () => {
+      const fail = (k, x) => { msg.className = "msg err"; msg.textContent = T[lang][k]+(x?" ["+x+"]":""); };
+      if(p1.value.length < 8) return fail("short");
+      if(p1.value !== p2.value) return fail("mismatch");
+      sv.disabled = true;
+      try{
+        const { data:{ session } } = await sb.auth.getSession();
+        const r = await fetch(SUPABASE_URL + "/functions/v1/change-password", { method:"POST",
+          headers:{ "Content-Type":"application/json", "Authorization":"Bearer "+session.access_token, "apikey":SUPABASE_KEY },
+          body: JSON.stringify({ new_password:p1.value }) });
+        if(!r.ok) throw new Error(r.status);
+        p1.value = p2.value = ""; msg.className = "msg ok"; msg.textContent = T[lang].chgOk;
+      }catch(e){ fail("chgFail", e.message); }
+      sv.disabled = false;
+    });
+    sv.textContent = t.chgBtn; box.append(mk("label",null,t.newPw), p1, mk("label",null,t.newPw2), p2, sv, msg);
+  }
+  const lg = btn("lang", () => $("langBtn").onclick()); lg.textContent = t.lang;
+  const out = btn("lang", signOutDash); out.textContent = t.logout;
+  [lg,out].forEach(b => { b.style.cssText = "width:100%;margin-top:12px"; box.append(b); });
+}
+async function signOutDash(){ leaveLive(); resetDash(); await sb.auth.signOut(); currentRole = null; currentUid = null; show("loginView"); }
+function renderDash(){
+  if(!currentRole || currentRole==="student" || !ME) return;
+  const t = T[lang], admin = currentRole==="admin", home = dashTab==="home";
+  const titles = { students:t.manStudents, reports:t.reports, log:t.attLog, settings:t.settings, lecture:t.attLog, course:t.reports };
+  $("dashBrand").classList.toggle("hidden", !home);
+  $("dashLogo").classList.toggle("hidden", !home);
+  $("dashTitle").classList.toggle("hidden", home); $("dashTitle").textContent = titles[dashTab] || "";
+  $("dashBack").classList.toggle("hidden", home); $("dashBack").setAttribute("aria-label", t.back);
+  const nav = $("dashNav"); nav.textContent = "";
+  const items = admin ? [["home","home",t.tabHome],["reports","stats",t.statsW],["settings","gear",t.settings],["out","out",t.logout]]
+                      : [["home","home",t.tabHome],["log","log",t.attLog],["reports","stats",t.reports],["settings","gear",t.settings]];
+  items.forEach(([k,i,l]) => {
+    const b = btn(null, () => k==="out" ? signOutDash() : (openDash(k), loadDash())); b.innerHTML = svg(i); b.append(mk("span",null,l));
+    if(k===dashTab) b.setAttribute("aria-current","page"); nav.append(b);
+  });
+  const box = $("dashBody");
+  // keep what is being typed when a background refresh finishes
+  if(dashTab==="settings" && box.dataset.tab===dashTab+lang && box.contains(document.activeElement)) return;
+  box.textContent = ""; box.dataset.tab = dashTab+lang;
+  if(!DB){ box.append(mk("div","box",t.loading)); return; }
+  if(home){
+    const dr = DB.doctors.find(x => x.user_id===currentUid), dep = dr && DB.departments.find(x => x.id===dr.department_id);
+    const who = mk("div","box row");
+    who.append(mk("div","avatar",(ME.full_name||"?").trim().charAt(0)), text(t.hello+(ME.full_name||""), admin ? t.adminTitle : (dep ? t.docOf+nm(dep) : t.docTitleW)));
+    box.append(who);
+  }
+  const pages = { home:admin?adminHome:doctorHome, students:studentsPage, reports:reportsPage, course:coursePage, log:logPage, lecture:lecturePage, settings:settingsPage };
+  pages[dashTab](box);
+}
+$("dashBack").onclick = () => openDash(dashTab==="lecture" ? "log" : dashTab==="course" ? "reports" : "home");
+document.querySelectorAll(".toDash").forEach(b => b.onclick = () => { editing = null; openDash(b.dataset.to || "home"); loadDash(); });
 
 applyLang();
 afterLogin();
